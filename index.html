@@ -197,6 +197,8 @@
         .service-card:hover .service-icon-box { background: var(--emerald-main); color: var(--white); transform: scale(1.1) rotate(5deg); }
         .service-card h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--emerald-dark); }
         .service-card p { color: var(--text-soft); font-size: 1rem; margin-bottom: 30px; flex-grow: 1; }
+        .btn-maklumat { background: var(--emerald-dark); color: var(--primary-gold); border: 1px solid var(--primary-gold); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(2, 44, 34, 0.15); }
+        .btn-maklumat:hover { background: var(--emerald-main); color: var(--white); border-color: var(--emerald-main); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(4, 120, 87, 0.25); }
         .btn-emergency { background: var(--danger-red); color: var(--white); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2); }
         .btn-emergency:hover { background: #B91C1C; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(220, 38, 38, 0.3); }
 
@@ -403,7 +405,7 @@
             </div>
         </div>
 
-                <nav class="header-nav" id="mobile-menu">
+        <nav class="header-nav" id="mobile-menu">
             <ul>
                 <li><a href="index.html" onclick="toggleMenu()">Beranda</a></li>
                 <li><a href="artikel.html" onclick="toggleMenu()">Artikel</a></li>
@@ -539,10 +541,14 @@
         </div>
         <div class="services-grid">
             <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="service-icon-box"><i class="fa-solid fa-hands-holding-heart"></i></div>
+                <div class="service-icon-box"><i class="fa-solid fa-hand-holding-heart"></i></div>
                 <h3>Unit Sosial Kematian</h3>
-                <p>Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
-                <div style="margin-top: 15px;">
+                <p style="margin-bottom: 20px;">Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: auto;">
+                    <img src="maklumatsoskem.jpg" alt="Maklumat Resmi Ketua DKM - Program SOSKEM" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <a href="Maklumat Resmi Ketua DKM Masjid Jami Al-Ikhlash Ciborerang (2).pdf" class="btn-maklumat" target="_blank">
+                        <i class="fa-solid fa-file-pdf"></i> MAKLUMAT RESMI DKM
+                    </a>
                     <a href="https://wa.me/6289530104144" class="btn-emergency" target="_blank">
                         <i class="fa-solid fa-phone-flip"></i> LAYANAN DUKA
                     </a>
@@ -773,8 +779,8 @@
                 <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
                     <h4>Kontak & Media</h4>
                     <ul class="contact-list">
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/6289530104144">0882-2626-5425 (Harya - DKM Center)</a></li>
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/62895333477373">0895-3334-773-73 (Layanan)</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/6288226165425" target="_blank">0882-2616-5425 (Harya - DKM Center)</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/62895333477373" target="_blank">0895-3334-773-73 (Layanan)</a></li>
                         <li><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/masji.djamialikhlas">@masji.djamialikhlas</a></li>
                         <li><i class="fa-regular fa-envelope"></i> <span>alikhlashmasjidjami@gmail.com</span></li>
                     </ul>
