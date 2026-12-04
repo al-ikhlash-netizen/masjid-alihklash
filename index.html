@@ -197,8 +197,6 @@
         .service-card:hover .service-icon-box { background: var(--emerald-main); color: var(--white); transform: scale(1.1) rotate(5deg); }
         .service-card h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--emerald-dark); }
         .service-card p { color: var(--text-soft); font-size: 1rem; margin-bottom: 30px; flex-grow: 1; }
-        .btn-maklumat { background: var(--emerald-dark); color: var(--primary-gold); border: 1px solid var(--primary-gold); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(2, 44, 34, 0.15); }
-        .btn-maklumat:hover { background: var(--emerald-main); color: var(--white); border-color: var(--emerald-main); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(4, 120, 87, 0.25); }
         .btn-emergency { background: var(--danger-red); color: var(--white); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2); }
         .btn-emergency:hover { background: #B91C1C; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(220, 38, 38, 0.3); }
 
@@ -390,6 +388,74 @@
         }
         .btn-animasi-ajakan { animation: invitePulse 2s infinite ease-in-out; }
 
+        /* FLOATING PINBALL BUTTON: YUK BERINFAQ */
+        #pinball-infaq {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 108px;
+            height: 146px;
+            z-index: 9998;
+            border-radius: 18px;
+            border: 2px solid var(--primary-gold);
+            background: #FFFFFF;
+            box-shadow: 0 12px 28px rgba(2, 44, 34, 0.35);
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+            will-change: transform;
+            transition: box-shadow 0.3s ease;
+        }
+
+        #pinball-infaq:hover {
+            box-shadow: 0 16px 36px rgba(212, 175, 55, 0.65);
+        }
+
+        #pinball-infaq a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        #pinball-infaq img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            pointer-events: none;
+        }
+
+        #close-pinball-infaq {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(2, 44, 34, 0.75);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        #close-pinball-infaq:hover {
+            background: var(--danger-red);
+        }
+
+        @media (min-width: 768px) {
+            #pinball-infaq {
+                width: 130px;
+                height: 176px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -541,14 +607,10 @@
         </div>
         <div class="services-grid">
             <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="service-icon-box"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <div class="service-icon-box"><i class="fa-solid fa-hands-holding-heart"></i></div>
                 <h3>Unit Sosial Kematian</h3>
-                <p style="margin-bottom: 20px;">Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
-                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: auto;">
-                    <img src="maklumatsoskem.jpg" alt="Maklumat Resmi Ketua DKM - Program SOSKEM" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                    <a href="maklumat-soskem.pdf" class="btn-maklumat" target="_blank">
-                        <i class="fa-solid fa-file-pdf"></i> MAKLUMAT RESMI DKM
-                    </a>
+                <p>Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
+                <div style="margin-top: 15px;">
                     <a href="https://wa.me/6289530104144" class="btn-emergency" target="_blank">
                         <i class="fa-solid fa-phone-flip"></i> LAYANAN DUKA
                     </a>
@@ -779,8 +841,8 @@
                 <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
                     <h4>Kontak & Media</h4>
                     <ul class="contact-list">
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/6288226165425" target="_blank">0882-2616-5425 (Harya - DKM Center)</a></li>
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/62895333477373" target="_blank">0895-3334-773-73 (Layanan)</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/6289530104144">0882-2626-5425 (Harya - DKM Center)</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/62895333477373">0895-3334-773-73 (Layanan)</a></li>
                         <li><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/masji.djamialikhlas">@masji.djamialikhlas</a></li>
                         <li><i class="fa-regular fa-envelope"></i> <span>alikhlashmasjidjami@gmail.com</span></li>
                     </ul>
@@ -799,7 +861,7 @@
             
             <div class="footer-bottom" id="developer-portfolio">
                 <p style="font-size: 0.9rem; max-width: 750px; margin: 0 auto; color: #94A3B8;">
-                    Website dirancang & dikembangkan oleh <strong>Sekretariat DKM</strong>. Bagi Anda yang berminat membuat aplikasi kustom seperti ini, kami siap membantu khidmah digital Anda.
+                    Website dirancang & dikembangkan oleh <strong>Ade Harya Rukmana</strong>. Bagi Anda yang berminat membuat aplikasi kustom seperti ini, kami siap membantu khidmah digital Anda.
                 </p>
                 <a href="https://adeharya.github.io/flyer-jasa-programing-" class="btn-dev" target="_blank">
                     <i class="fa-solid fa-laptop-code"></i> LIHAT PORTOFOLIO
@@ -929,5 +991,76 @@
         function gantiSuratAudio() { const urlSuratBaru = selector.value; const statusSedangPlay = !player.paused; player.src = urlSuratBaru; player.load(); if (statusSedangPlay) { player.play(); } }
     </script>
     <style> @keyframes bounceWave { from { height: 5px; } to { height: 16px; } } </style>
+
+    <!-- FLOATING PINBALL BUTTON: YUK BERINFAQ -->
+    <div id="pinball-infaq" title="Klik untuk Berinfaq">
+        <button id="close-pinball-infaq" type="button" aria-label="Tutup tombol infaq">&times;</button>
+        <a href="donasi.html">
+            <img src="berinfaq.gif" alt="Berinfaq Yuk - Masjid Jami' Al-Ikhlash">
+        </a>
+    </div>
+
+    <script>
+        (function() {
+            const box = document.getElementById('pinball-infaq');
+            const closeBtn = document.getElementById('close-pinball-infaq');
+            if (!box) return;
+
+            let x = 20;
+            let y = 130;
+            let vx = 0.65;
+            let vy = 0.50;
+            let isPaused = false;
+            let isClosed = false;
+
+            box.addEventListener('mouseenter', () => { isPaused = true; });
+            box.addEventListener('mouseleave', () => { isPaused = false; });
+
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                isClosed = true;
+                box.style.display = 'none';
+            });
+
+            function animatePinball() {
+                if (!isClosed && !isPaused) {
+                    const maxX = window.innerWidth - box.offsetWidth - 10;
+                    const maxY = window.innerHeight - box.offsetHeight - 10;
+
+                    x += vx;
+                    y += vy;
+
+                    if (x <= 10) {
+                        x = 10;
+                        vx = Math.abs(vx);
+                    } else if (x >= maxX) {
+                        x = Math.max(10, maxX);
+                        vx = -Math.abs(vx);
+                    }
+
+                    if (y <= 10) {
+                        y = 10;
+                        vy = Math.abs(vy);
+                    } else if (y >= maxY) {
+                        y = Math.max(10, maxY);
+                        vy = -Math.abs(vy);
+                    }
+
+                    box.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+                }
+                requestAnimationFrame(animatePinball);
+            }
+
+            window.addEventListener('resize', () => {
+                const maxX = window.innerWidth - box.offsetWidth - 10;
+                const maxY = window.innerHeight - box.offsetHeight - 10;
+                if (x > maxX) x = Math.max(10, maxX);
+                if (y > maxY) y = Math.max(10, maxY);
+            });
+
+            requestAnimationFrame(animatePinball);
+        })();
+    </script>
 </body>
 </html>
