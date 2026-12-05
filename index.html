@@ -197,6 +197,12 @@
         .service-card:hover .service-icon-box { background: var(--emerald-main); color: var(--white); transform: scale(1.1) rotate(5deg); }
         .service-card h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--emerald-dark); }
         .service-card p { color: var(--text-soft); font-size: 1rem; margin-bottom: 30px; flex-grow: 1; }
+        .service-flyer-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+        .service-flyer-stack a { display: block; border-radius: 12px; overflow: hidden; transition: transform 0.3s ease; }
+        .service-flyer-stack a:hover { transform: scale(1.02); }
+        .service-flyer-stack img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .btn-maklumat { background: var(--emerald-dark); color: var(--primary-gold); border: 1px solid var(--primary-gold); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(2, 44, 34, 0.15); }
+        .btn-maklumat:hover { background: var(--emerald-main); color: var(--white); border-color: var(--emerald-main); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(4, 120, 87, 0.25); }
         .btn-emergency { background: var(--danger-red); color: var(--white); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2); }
         .btn-emergency:hover { background: #B91C1C; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(220, 38, 38, 0.3); }
 
@@ -609,8 +615,19 @@
             <div class="service-card" data-aos="fade-up" data-aos-delay="100">
                 <div class="service-icon-box"><i class="fa-solid fa-hands-holding-heart"></i></div>
                 <h3>Unit Sosial Kematian</h3>
-                <p>Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
-                <div style="margin-top: 15px;">
+                <p style="margin-bottom: 20px;">Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
+                <div class="service-flyer-stack" style="margin-top: auto;">
+                    <a href="maklumat-soskem.pdf" target="_blank" title="Buka Dokumen PDF Maklumat Resmi DKM">
+                        <img src="flyermaklumat.jpg" alt="Maklumat Resmi Ketua DKM - Tata Kelola Iuran SOSKEM">
+                    </a>
+                    <a href="soskem.png" target="_blank" title="Klik untuk memperbesar alur Iuran SOSKEM">
+                        <img src="soskem.png" alt="Alur Sederhana & Akurat Iuran Sosial Kematian (SOSKEM)">
+                    </a>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="maklumat-soskem.pdf" class="btn-maklumat" target="_blank">
+                        <i class="fa-solid fa-file-pdf"></i> MAKLUMAT RESMI DKM
+                    </a>
                     <a href="https://wa.me/6289530104144" class="btn-emergency" target="_blank">
                         <i class="fa-solid fa-phone-flip"></i> LAYANAN DUKA
                     </a>
