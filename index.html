@@ -17,6 +17,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masjid Jami' Al-Ikhlash - Sangkanhurip</title>
 
+    <!-- Favicon & App Icon -->
+    <link rel="icon" href="Logo-dkm.jpg" type="image/jpeg">
+    <link rel="apple-touch-icon" href="Logo-dkm.jpg">
+
     <!-- SEO & Open Graph Meta Tags -->
     <meta name="description" content="Pusat Ibadah Modern Ramah Jama'ah. Website resmi Masjid Jami' Al-Ikhlash Sangkanhurip. Informasi jadwal sholat, kegiatan, laporan keuangan, dan layanan masjid.">
     <meta property="og:title" content="Masjid Jami' Al-Ikhlash - Sangkanhurip">
@@ -80,6 +84,7 @@
         header { 
             background: rgba(2, 44, 34, 0.98); 
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             padding: 0 40px; 
             height: 95px;
             display: flex; 
@@ -119,8 +124,8 @@
 
         /* RUNNING TEXT HEADER */
         .marquee-header-box { background: linear-gradient(90deg, var(--emerald-dark), var(--emerald-main)); color: var(--white); padding: 10px 0; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.15); border-bottom: 2px solid var(--primary-gold); }
-        .marquee-text-middle { display: inline-block; white-space: nowrap; animation: marquee 35s linear infinite; padding-left: 100%; font-size: 0.95rem; font-weight: 500; letter-spacing: 1px; }
-        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+        .marquee-text-middle { display: inline-block; white-space: nowrap; animation: marquee 35s linear infinite; padding-left: 100%; font-size: 0.95rem; font-weight: 500; letter-spacing: 1px; will-change: transform; }
+        @keyframes marquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
 
         /* JADWAL SHOLAT SEJADAH PREMIUM */
         .sholat-section { background: linear-gradient(180deg, rgba(2, 44, 34, 0.98) 0%, #04392b 100%); padding: 15px 0 25px; border-bottom: 3px solid var(--primary-gold); color: var(--white); position: relative; z-index: 10; overflow: hidden; }
@@ -130,19 +135,19 @@
         .sholat-header-wrapper { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; position: relative; z-index: 2;}
         .sholat-title { color: var(--white); font-size: 1.5rem; margin-bottom: 0px; display: flex; align-items: center; gap: 10px;}
         
-        .clock-display { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 6px 18px; border-radius: 50px; display: inline-block; backdrop-filter: blur(10px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center;}
+        .clock-display { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 6px 18px; border-radius: 50px; display: inline-block; box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center;}
         .adzan-countdown { font-size: 0.9rem; font-weight: 500; color: var(--primary-gold); margin-top: 2px; }
         
         .sholat-cards { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; z-index: 2;}
-        .sholat-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 10px; min-width: 105px; text-align: center; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(10px); }
-        .sholat-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.1); }
+        .sholat-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 10px; min-width: 105px; text-align: center; transition: all 0.3s ease; }
+        .sholat-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.12); }
         .sholat-card.active-time { background: var(--primary-gold); border-color: var(--primary-gold); color: var(--emerald-dark); transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 15px rgba(212, 175, 55, 0.4); }
         .sholat-card.active-time .s-name, .sholat-card.active-time .s-time { color: var(--emerald-dark); }
         .s-name { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--light-gold); margin-bottom: 3px; font-weight: 600; }
         .s-time { font-size: 1.25rem; font-weight: 700; font-family: 'Marcellus', serif; }
         
         /* JADWAL IMAM & KHATIB (MIMBAR PREMIUM) */
-        .jumat-info-card { background: linear-gradient(135deg, rgba(2, 44, 34, 0.4) 0%, rgba(212,175,55,0.08) 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 16px; padding: 25px 20px; margin: 25px auto 0; max-width: 480px; text-align: center; backdrop-filter: blur(12px); box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 20px rgba(212, 175, 55, 0.05); position: relative; overflow: hidden; z-index: 2; }
+        .jumat-info-card { background: linear-gradient(135deg, rgba(2, 44, 34, 0.65) 0%, rgba(212,175,55,0.1) 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 16px; padding: 25px 20px; margin: 25px auto 0; max-width: 480px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 20px rgba(212, 175, 55, 0.05); position: relative; overflow: hidden; z-index: 2; }
         .jumat-watermark { position: absolute; bottom: -20px; right: -10px; font-size: 8rem; color: var(--primary-gold); opacity: 0.07; z-index: 0; transform: rotate(-10deg); pointer-events: none; }
         .jumat-info-card::before { content: '\f66f'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: -10px; left: -10px; font-size: 6rem; color: var(--primary-gold); opacity: 0.05; z-index: 0; transform: rotate(15deg); pointer-events: none; }
         .jumat-info-card h4 { color: rgba(255,255,255,0.8); font-size: 0.75rem; margin-bottom: 15px; font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: 3px; position: relative; z-index: 2; }
@@ -164,23 +169,23 @@
         .btn-secondary:hover { background: var(--white); color: var(--emerald-dark); transform: translateY(-5px); }
 
         /* TICKER SPONSORSHIP PREMIUM (Hero Section) & BADGE & ANIMASI */
-        .premium-ticker-container { position: relative; overflow: hidden; display: flex; align-items: center; background: rgba(2, 44, 34, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 50px; margin: 40px auto 0; max-width: 850px; width: 100%; padding: 6px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .premium-ticker-container { position: relative; overflow: hidden; display: flex; align-items: center; background: rgba(2, 44, 34, 0.72); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 50px; margin: 40px auto 0; max-width: 850px; width: 100%; padding: 6px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
         .premium-ticker-container::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent); transform: rotate(30deg); animation: shineEffect 4s infinite; pointer-events: none; z-index: 1; }
         @keyframes shineEffect { 0% { transform: translateX(-100%) rotate(30deg); } 20%, 100% { transform: translateX(100%) rotate(30deg); } }
         
-        .premium-ticker-container:hover { background: rgba(2, 44, 34, 0.6); border-color: rgba(212, 175, 55, 0.7); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .premium-ticker-container:hover { background: rgba(2, 44, 34, 0.85); border-color: rgba(212, 175, 55, 0.7); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
         .premium-ticker-label { background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); color: var(--emerald-dark); font-weight: 700; font-size: 0.85rem; padding: 10px 22px; border-radius: 40px; display: flex; align-items: center; gap: 8px; white-space: nowrap; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); z-index: 2; position: relative; }
         
         .badge-klik { background: var(--danger-red); color: var(--white); font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; margin-left: 6px; letter-spacing: 0.5px; animation: pulseBadge 1.8s infinite; display: inline-flex; align-items: center; gap: 3px; }
         @keyframes pulseBadge { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); } 50% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); } }
         
         .premium-ticker-scroll { flex-grow: 1; overflow: hidden; position: relative; margin: 0 15px; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); z-index: 2; }
-        .premium-ticker-track { display: inline-flex; animation: scroll-premium 25s linear infinite; }
+        .premium-ticker-track { display: inline-flex; animation: scroll-premium 25s linear infinite; will-change: transform; }
         .premium-ticker-container:hover .premium-ticker-track { animation-play-state: paused; }
         .p-ticker-item { color: var(--white); font-size: 0.95rem; font-weight: 500; padding: 0 25px; white-space: nowrap; display: flex; align-items: center; gap: 10px; border-right: 1px solid rgba(255,255,255,0.1); }
         .premium-ticker-arrow { width: 38px; height: 38px; border-radius: 50%; background: rgba(212, 175, 55, 0.15); color: var(--primary-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 5px; transition: 0.3s; z-index: 2; position: relative; }
         .premium-ticker-container:hover .premium-ticker-arrow { background: var(--primary-gold); color: var(--emerald-dark); transform: translateX(3px); }
-        @keyframes scroll-premium { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes scroll-premium { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
 
         /* SAMBUTAN / MUTIARA HIKMAH */
         .hikmah-wrapper { position: relative; z-index: 10; margin-top: -60px; padding: 0 24px; }
@@ -211,11 +216,11 @@
         .sponsor-running-text:hover { box-shadow: var(--shadow-hover); border-color: var(--primary-gold); }
         .srt-label { background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); color: var(--emerald-dark); font-weight: 700; padding: 8px 20px; border-radius: 8px; font-size: 0.9rem; white-space: nowrap; z-index: 2; display: flex; align-items: center; gap: 8px; }
         .srt-scroll { flex-grow: 1; overflow: hidden; position: relative; margin-left: 15px; mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent); }
-        .srt-track { display: inline-flex; animation: srt-scroll 20s linear infinite; }
+        .srt-track { display: inline-flex; animation: srt-scroll 20s linear infinite; will-change: transform; }
         .sponsor-running-text:hover .srt-track { animation-play-state: paused; }
         .srt-item { padding: 0 25px; white-space: nowrap; font-weight: 600; font-size: 0.9rem; color: var(--emerald-dark); display: flex; align-items: center; gap: 8px; border-right: 2px solid var(--border-color); }
         .srt-item i { color: var(--primary-gold); font-size: 1.1rem; }
-        @keyframes srt-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes srt-scroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
 
         /* KEUANGAN MEWAH & MINIMALIS ELEGAN */
         .keuangan-container { background: #FFFFFF; border-radius: 16px; padding: 15px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06); border: 1px solid rgba(212, 175, 55, 0.15); position: relative; display: flex; flex-direction: column; align-items: center; }
@@ -242,7 +247,7 @@
         .desc-donasi { font-size: 1.05rem; line-height: 1.7; opacity: 0.9; margin-bottom: 30px; }
         
         .progress-container { width: 100%; height: 14px; background: rgba(255,255,255,0.1); border-radius: 20px; margin: 30px 0 15px; overflow: hidden; }
-        .progress-bar { width: 40%; height: 100%; background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold)); border-radius: 20px; position: relative; }
+        .progress-bar { width: 56.41%; height: 100%; background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold)); border-radius: 20px; position: relative; }
         .progress-bar::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%); animation: shimmer 2s infinite; }
         @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
         
@@ -302,7 +307,7 @@
 
         /* MEDIA QUERY UNTUK TABLET & HP (< 1024px) */
         @media (max-width: 1024px) {
-            header { padding: 0 20px; height: 85px; }
+            header { padding: 0 20px; height: 85px; backdrop-filter: none; -webkit-backdrop-filter: none; background: #022C22; }
             .header-nav { display: none; position: absolute; top: 85px; left: 0; width: 100%; background: var(--emerald-dark); padding: 20px; border-bottom: 2px solid var(--primary-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
             .header-nav.active { display: block; animation: slideDown 0.3s ease-out; }
             @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
@@ -310,6 +315,9 @@
             .header-nav ul { flex-direction: column; align-items: flex-start; gap: 15px; }
             .header-nav a { display: block; width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
             .mobile-toggle { display: block; }
+
+            /* Nonaktifkan parallax fixed di HP/Tablet agar scroll lancar */
+            .hero { background-attachment: scroll; }
         }
 
         @media (max-width: 992px) {
@@ -330,7 +338,7 @@
             .hero-buttons { flex-direction: column; gap: 12px; width: 100%; padding: 0 10px; }
             .btn-primary, .btn-secondary { width: 100%; text-align: center; padding: 14px 20px; }
             
-            .premium-ticker-container { flex-direction: column; border-radius: 20px; padding: 12px; margin-top: 30px; gap: 10px; background: rgba(2, 44, 34, 0.75); }
+            .premium-ticker-container { flex-direction: column; border-radius: 20px; padding: 12px; margin-top: 30px; gap: 10px; background: rgba(2, 44, 34, 0.85); }
             .premium-ticker-label { width: 100%; justify-content: center; }
             .premium-ticker-scroll { width: 100%; margin: 0; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
             .premium-ticker-arrow { display: none; }
@@ -399,13 +407,13 @@
             position: fixed;
             top: 0;
             left: 0;
-            width: 108px;
-            height: 146px;
+            width: 92px;
+            height: 124px;
             z-index: 9998;
-            border-radius: 18px;
+            border-radius: 16px;
             border: 2px solid var(--primary-gold);
             background: #FFFFFF;
-            box-shadow: 0 12px 28px rgba(2, 44, 34, 0.35);
+            box-shadow: 0 10px 24px rgba(2, 44, 34, 0.32);
             overflow: hidden;
             cursor: pointer;
             user-select: none;
@@ -434,15 +442,15 @@
 
         #close-pinball-infaq {
             position: absolute;
-            top: 5px;
-            right: 5px;
-            width: 22px;
-            height: 22px;
+            top: 4px;
+            right: 4px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             border: none;
-            background: rgba(2, 44, 34, 0.75);
+            background: rgba(2, 44, 34, 0.8);
             color: #FFFFFF;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
             line-height: 1;
             display: flex;
@@ -460,6 +468,14 @@
             #pinball-infaq {
                 width: 130px;
                 height: 176px;
+                border-radius: 18px;
+            }
+            #close-pinball-infaq {
+                top: 5px;
+                right: 5px;
+                width: 22px;
+                height: 22px;
+                font-size: 13px;
             }
         }
     </style>
@@ -485,20 +501,20 @@
                 <li><a href="#update-renovasi" onclick="toggleMenu()">Update Renovasi</a></li>
                 <li><a href="#developer-portfolio" onclick="toggleMenu()">Portfolio</a></li>
                 
-                <!-- Menu baru untuk Tautan PDF Artikel -->
+                <!-- Menu Tautan PDF Artikel -->
                 <li><a href="Artikel_Khusus_Ketua_Dkm.pdf" target="_blank" onclick="toggleMenu()">Artikel Khusus</a></li>
                 
                 <li><a href="donasi.html" style="color: var(--primary-gold); font-weight: bold;">Yuk Berinfaq</a></li>
             </ul>
         </nav>
 
-        <button class="mobile-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+        <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Buka Menu"><i class="fa-solid fa-bars"></i></button>
     </header>
 
     <!-- RUNNING TEXT HEADER -->
     <div class="marquee-header-box">
         <div class="marquee-text-middle">
-            📢 JADWAL PENGAJIAN RUMASA (RUTIN MALAM SELASA) SETIAP SENIN MALAM BA'DA ISYA - Jadwal Rapat RUTIN DKM setiap tanggal 9 per tiga bulan &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📢 NGAWAYUH (NGAJI WAYAH SUBUH) SETIAP AHAD PAGI &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📢 DAN MAJELIS TAKLIM IBU-IBU SETIAP HARI JUM'AT BA'DA JUM'AT
+            📢 JADWAL PENGAJIAN RUMASA (RUTIN MALAM SELASA) SETIAP SENIN MALAM BA'DA ISYA - Jadwal Rapat RUTIN DKM setiap tanggal 9 per tiga bulan &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📢 NGAWAYUH (NGAJI WAYAH SUBUH) SETIAP AHAD PAGI &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📢 DAN MAJELIS TAKLIM IBU-IBU SETIAP HARI JUM'AT BA'DA SHOLAT JUM'AT
         </div>
     </div>
 
@@ -533,7 +549,7 @@
                 </div>
             </div>
             
-            <div class="sholat-cards" id="prayer-times-box" data-aos="fade-up" data-aos-delay="200">
+            <div class="sholat-cards" id="prayer-times-box" data-aos="fade-up" data-aos-delay="150">
                 <div class="sholat-card" id="card-subuh"><div class="s-name">Subuh</div><div class="s-time" id="subuh">-:-</div></div>
                 <div class="sholat-card" id="card-dzuhur"><div class="s-name">Dzuhur</div><div class="s-time" id="dzuhur">-:-</div></div>
                 <div class="sholat-card" id="card-ashar"><div class="s-name">Ashar</div><div class="s-time" id="ashar">-:-</div></div>
@@ -542,7 +558,7 @@
             </div>
 
             <!-- JADWAL IMAM & KHATIB -->
-            <div class="jumat-info-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="jumat-info-card" data-aos="fade-up" data-aos-delay="250">
                 <i class="fa-solid fa-book-quran jumat-watermark"></i>
                 <h4 id="jumat-minggu-ke">JADWAL IMAM & KHATIB (MINGGU KE-X)</h4>
                 <div class="jumat-details">
@@ -557,17 +573,17 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <h1 class="hero-title" data-aos="zoom-in-up">Pusat Ibadah Modern <br><span>Ramah Jama'ah</span></h1>
-            <p class="hero-desc" data-aos="fade-up" data-aos-delay="200">
+            <p class="hero-desc" data-aos="fade-up" data-aos-delay="150">
                 Mewujudkan transparansi informasi publik masjid berbasis digital secara amanah dan terintegrasi untuk kemaslahatan bersama.
             </p>
-            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
                 <a href="donasi.html" class="btn-primary btn-animasi-ajakan" style="background: var(--emerald-main); color: var(--white); border: 2px solid var(--emerald-main);">Yuk Berinfaq 🤲</a>
                 <a href="#kas-renovasi" class="btn-primary">Dukung Renovasi</a>
                 <a href="#laporan-realtime-embed" class="btn-secondary">Lihat Laporan</a>
             </div>
 
             <!-- TICKER SPONSORSHIP PREMIUM -->
-            <div class="premium-ticker-container" onclick="window.location.href='bazar.html'" data-aos="zoom-in-up" data-aos-delay="600" title="Buka Bazaar Jamaah">
+            <div class="premium-ticker-container" onclick="window.location.href='bazar.html'" data-aos="zoom-in-up" data-aos-delay="450" title="Buka Bazaar Jamaah">
                 <div class="premium-ticker-label">
                     <i class="fa-solid fa-store"></i> Bazaar Jamaah
                     <span class="badge-klik">BUKA <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.6rem;"></i></span>
@@ -610,7 +626,8 @@
             <span class="section-subtitle">Khidmah Kami</span>
             <h2 class="section-title">Program Pelayanan Utama</h2>
             <p class="section-desc">Inisiatif pengembangan program unggulan yang didedikasikan untuk meningkatkan kesejahteraan dan kemaslahatan jamaah Masjid Jami' Al-Ikhlash.</p>
-        </div
+        </div>
+
         <div class="services-grid">
             <div class="service-card" data-aos="fade-up" data-aos-delay="100">
                 <div class="service-icon-box"><i class="fa-solid fa-hands-holding-heart"></i></div>
@@ -618,17 +635,17 @@
                 <p style="margin-bottom: 20px;">Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
                 <div class="service-flyer-stack" style="margin-top: auto;">
                     <a href="maklumat-soskem.pdf" target="_blank" title="Buka Dokumen PDF Maklumat Resmi DKM">
-                        <img src="flyermaklumat.jpg" alt="Maklumat Resmi Ketua DKM - Tata Kelola Iuran SOSKEM">
+                        <img src="flyermaklumat.jpg" alt="Maklumat Resmi Ketua DKM - Tata Kelola Iuran SOSKEM" loading="lazy" decoding="async">
                     </a>
                     <a href="alursoskem.png" target="_blank" title="Klik untuk memperbesar alur Iuran SOSKEM">
-                        <img src="alursoskem.png" alt="Alur Sederhana & Akurat Iuran Sosial Kematian (SOSKEM)">
+                        <img src="alursoskem.png" alt="Alur Sederhana & Akurat Iuran Sosial Kematian (SOSKEM)" loading="lazy" decoding="async">
                     </a>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <a href="maklumat-soskem.pdf" class="btn-maklumat" target="_blank">
                         <i class="fa-solid fa-file-pdf"></i> MAKLUMAT RESMI DKM
                     </a>
-                    <a href="https://wa.me/6289530104144" class="btn-emergency" target="_blank">
+                    <a href="https://wa.me/6289530104144" class="btn-emergency" target="_blank" rel="noopener">
                         <i class="fa-solid fa-phone-flip"></i> LAYANAN DUKA
                     </a>
                 </div>
@@ -639,8 +656,8 @@
                 <h3>Idarah Digital</h3>
                 <p style="margin-bottom: 20px;">Sistem informasi masjid modern, transparansi data iuran, dan pemantauan keuangan umat secara terbuka.</p>
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-top: auto;">
-                    <img src="1000021663_2.png" alt="Optimalisasi Digital" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                    <img src="1000021664_2.png" alt="Aplikasi Masjid" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <img src="1000021663_2.png" alt="Optimalisasi Digital" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <img src="1000021664_2.png" alt="Aplikasi Masjid" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
                 </div>
             </div>
 
@@ -679,11 +696,11 @@
                 <p class="section-desc">Penyajian data sirkulasi kas masjid secara interaktif, akuntabel, dan transparan untuk seluruh jamaah.</p>
             </div>
             
-            <div class="keuangan-container" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="keuangan-container" data-aos="zoom-in" data-aos-duration="800">
                 <div class="scroll-hint">
                     <i class="fa-solid fa-arrow-down-up-across-line"></i> Usap layar di dalam kotak ini untuk melihat rincian ke bawah
                 </div>
-                <iframe src="laporan-keuangan-dkm.html" class="keuangan-iframe" title="Laporan Keuangan"></iframe>
+                <iframe src="laporan-keuangan-dkm.html" class="keuangan-iframe" title="Laporan Keuangan" loading="lazy"></iframe>
             </div>
         </div>
     </section>
@@ -760,10 +777,10 @@
                     Bapak/Ibu Jamaah yang dirahmati Allah, berikut adalah dokumentasi dari kondisi terkini Sketsa Rencana design kubah dan progres pemasangan kubah baru yang telah kami selesaikan prosesnya. Kini kita sedang menggodok rencana renovasi phase 3 & 4 yaitu pemasangan rangka atap dan atap spandek pasir disekeliling kubah.
                 </p>
                 <div class="gallery-renovasi">
-                    <img src="Renovasi1.jpg" alt="Kubah Pesanan">
-                    <img src="Renovasi2.jpg" alt="Detail Sketsa Kubah">
-                    <img src="Renovasi3.jpg" alt="Kubah Atas">
-                    <img src="Renovasi4.jpg" alt="Detail Kubah Dekat">
+                    <img src="Renovasi1.jpg" alt="Kubah Pesanan" loading="lazy" decoding="async">
+                    <img src="Renovasi2.jpg" alt="Detail Sketsa Kubah" loading="lazy" decoding="async">
+                    <img src="Renovasi3.jpg" alt="Kubah Atas" loading="lazy" decoding="async">
+                    <img src="Renovasi4.jpg" alt="Detail Kubah Dekat" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -784,7 +801,7 @@
                     </div>
 
                     <div class="qris-box">
-                        <img src="1000022414_2.png?v=2" alt="Banner Salurkan Donasi & QRIS Masjid Al Ikhlash">
+                        <img src="1000022414_2.png?v=2" alt="Banner Salurkan Donasi & QRIS Masjid Al Ikhlash" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>
@@ -800,27 +817,27 @@
             </div>
             <div class="gallery-grid-main">
                 <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="100">
-                    <img src="Mihrob.jpg" alt="Mihrob">
+                    <img src="Mihrob.jpg" alt="Mihrob" loading="lazy" decoding="async">
                     <div class="gallery-caption"><span>Mihrob Masjid</span></div>
                 </div>
-                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="MT.jpeg" alt="Majelis Taklim">
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="150">
+                    <img src="MT.jpeg" alt="Majelis Taklim" loading="lazy" decoding="async">
                     <div class="gallery-caption"><span>Majelis Taklim Jamaah</span></div>
                 </div>
-                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="Nampak sudut.jpg" alt="Sudut">
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="Nampak sudut.jpg" alt="Sudut" loading="lazy" decoding="async">
                     <div class="gallery-caption"><span>Sudut Ruang Utama</span></div>
                 </div>
                 <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="100">
-                    <img src="taklim ibu2.jpeg" alt="Taklim Ibu-ibu">
+                    <img src="taklim ibu2.jpeg" alt="Taklim Ibu-ibu" loading="lazy" decoding="async">
                     <div class="gallery-caption"><span>Taklim Ibu-Ibu</span></div>
                 </div>
-                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="taklim ngawayuh.jpeg" alt="Taklim Ngawayuh">
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="150">
+                    <img src="taklim ngawayuh.jpeg" alt="Taklim Ngawayuh" loading="lazy" decoding="async">
                     <div class="gallery-caption"><span>Kegiatan Taklim Ngawayuh</span></div>
                 </div>
-                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="taklim rumasa.jpeg" alt="Taklim Rumasa">
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="taklim rumasa.jpeg" alt="Taklim Rumasa" loading="lazy" decoding="async">
                     <div class="gallery-caption"><span>Taklim Rumasa</span></div>
                 </div>
             </div>
@@ -852,15 +869,15 @@
             <div class="footer-grid">
                 <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
                     <h4>Sekretariat Masjid</h4>
-                    <img src="Fassad_masjid.png" class="footer-fasad" alt="Fasad Masjid">
+                    <img src="Fassad_masjid.png" class="footer-fasad" alt="Fasad Masjid" loading="lazy" decoding="async">
                     <p style="font-size: 0.95rem; line-height: 1.8;">Kp. Ciborerang RT 001 RW 019, Sangkanhurip, Katapang, Kab. Bandung 40971</p>
                 </div>
                 <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
                     <h4>Kontak & Media</h4>
                     <ul class="contact-list">
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/6289530104144">0882-2626-5425 (Harya - DKM Center)</a></li>
-                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/62895333477373">0895-3334-773-73 (Layanan)</a></li>
-                        <li><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/masji.djamialikhlas">@masji.djamialikhlas</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/6288226165425" target="_blank" rel="noopener">0882-2616-5425 (Harya - DKM Center)</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/62895333477373" target="_blank" rel="noopener">0895-3334-773-73 (Layanan)</a></li>
+                        <li><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/masji.djamialikhlas" target="_blank" rel="noopener">@masji.djamialikhlas</a></li>
                         <li><i class="fa-regular fa-envelope"></i> <span>alikhlashmasjidjami@gmail.com</span></li>
                     </ul>
                 </div>
@@ -878,9 +895,9 @@
             
             <div class="footer-bottom" id="developer-portfolio">
                 <p style="font-size: 0.9rem; max-width: 750px; margin: 0 auto; color: #94A3B8;">
-                    Website dirancang & dikembangkan oleh <strong>Ade Harya Rukmana</strong>. Bagi Anda yang berminat membuat aplikasi kustom seperti ini, kami siap membantu khidmah digital Anda.
+                    Website dirancang & dikembangkan oleh <strong>SEKRETARIAT DKM</strong>. Bagi Anda yang berminat membuat aplikasi kustom seperti ini, kami siap membantu khidmah digital Anda.
                 </p>
-                <a href="https://adeharya.github.io/flyer-jasa-programing-" class="btn-dev" target="_blank">
+                <a href="https://adeharya.github.io/flyer-jasa-programing-" class="btn-dev" target="_blank" rel="noopener">
                     <i class="fa-solid fa-laptop-code"></i> LIHAT PORTOFOLIO
                 </a>
             </div>
@@ -892,7 +909,7 @@
     <!-- AOS Script Initialization -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 900, easing: 'ease-out-cubic', once: true, offset: 100 });
+        AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 80 });
     </script>
 
     <!-- JAVASCRIPT FUNCTIONS -->
@@ -979,7 +996,7 @@
     </script>
 
     <!-- FLOATING MUROTTAL PLAYER -->
-    <div id="audio-floating-box" style="position: fixed; bottom: 25px; right: 25px; z-index: 9999; display: flex; align-items: center; gap: 12px; background: rgba(2, 44, 34, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); padding: 8px 18px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: all 0.3s ease;">
+    <div id="audio-floating-box" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; align-items: center; gap: 12px; background: rgba(2, 44, 34, 0.96); border: 1px solid rgba(255,255,255,0.15); padding: 8px 18px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: all 0.3s ease;">
         <audio id="murattal-player" src="https://server11.mp3quran.net/yasser/036.mp3" preload="none" loop></audio>
         <div id="audio-wave" style="display: none; align-items: flex-end; gap: 3px; height: 16px; width: 18px; margin-right: 5px;">
             <div class="bar-wave" style="width: 2.5px; height: 100%; background: var(--primary-gold); animation: bounceWave 0.6s ease-in-out infinite alternate;"></div>
@@ -988,13 +1005,13 @@
         </div>
         <div style="text-align: left; display: flex; flex-direction: column;">
             <span style="font-size: 0.65rem; color: var(--primary-gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px;">Putar Murottal</span>
-            <select id="surat-selector" onchange="gantiSuratAudio()" style="background: transparent; color: var(--white); border: none; font-size: 0.85rem; font-weight: 500; font-family: inherit; cursor: pointer; padding-right: 5px; outline: none;">
+            <select id="surat-selector" onchange="gantiSuratAudio()" aria-label="Pilih Surat Murottal" style="background: transparent; color: var(--white); border: none; font-size: 0.85rem; font-weight: 500; font-family: inherit; cursor: pointer; padding-right: 5px; outline: none;">
                 <option value="https://server11.mp3quran.net/yasser/036.mp3" style="background: var(--emerald-dark); color: #fff;">Surat Yasin</option>
                 <option value="https://server11.mp3quran.net/yasser/055.mp3" style="background: var(--emerald-dark); color: #fff;">Surat Ar-Rahman</option>
                 <option value="https://server11.mp3quran.net/yasser/056.mp3" style="background: var(--emerald-dark); color: #fff;">Surat Al-Waqi'ah</option>
             </select>
         </div>
-        <button id="btn-audio-toggle" onclick="toggleMurattal()" style="background: var(--white); color: var(--emerald-dark); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s;">
+        <button id="btn-audio-toggle" onclick="toggleMurattal()" aria-label="Putar atau Jeda Murottal" style="background: var(--white); color: var(--emerald-dark); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s;">
             <i id="icon-audio-control" class="fa-solid fa-play" style="margin-left: 2px;"></i>
         </button>
     </div>
@@ -1023,10 +1040,10 @@
             const closeBtn = document.getElementById('close-pinball-infaq');
             if (!box) return;
 
-            let x = 20;
-            let y = 130;
-            let vx = 0.65;
-            let vy = 0.50;
+            let x = 16;
+            let y = 120;
+            let vx = 0.60;
+            let vy = 0.45;
             let isPaused = false;
             let isClosed = false;
 
@@ -1040,27 +1057,36 @@
                 box.style.display = 'none';
             });
 
+            function getBounds() {
+                const bottomMargin = window.innerWidth < 768 ? 92 : 20;
+                return {
+                    minX: 10,
+                    minY: 90,
+                    maxX: Math.max(10, window.innerWidth - box.offsetWidth - 10),
+                    maxY: Math.max(90, window.innerHeight - box.offsetHeight - bottomMargin)
+                };
+            }
+
             function animatePinball() {
-                if (!isClosed && !isPaused) {
-                    const maxX = window.innerWidth - box.offsetWidth - 10;
-                    const maxY = window.innerHeight - box.offsetHeight - 10;
+                if (!isClosed && !isPaused && !document.hidden) {
+                    const b = getBounds();
 
                     x += vx;
                     y += vy;
 
-                    if (x <= 10) {
-                        x = 10;
+                    if (x <= b.minX) {
+                        x = b.minX;
                         vx = Math.abs(vx);
-                    } else if (x >= maxX) {
-                        x = Math.max(10, maxX);
+                    } else if (x >= b.maxX) {
+                        x = b.maxX;
                         vx = -Math.abs(vx);
                     }
 
-                    if (y <= 10) {
-                        y = 10;
+                    if (y <= b.minY) {
+                        y = b.minY;
                         vy = Math.abs(vy);
-                    } else if (y >= maxY) {
-                        y = Math.max(10, maxY);
+                    } else if (y >= b.maxY) {
+                        y = b.maxY;
                         vy = -Math.abs(vy);
                     }
 
@@ -1070,10 +1096,9 @@
             }
 
             window.addEventListener('resize', () => {
-                const maxX = window.innerWidth - box.offsetWidth - 10;
-                const maxY = window.innerHeight - box.offsetHeight - 10;
-                if (x > maxX) x = Math.max(10, maxX);
-                if (y > maxY) y = Math.max(10, maxY);
+                const b = getBounds();
+                if (x > b.maxX) x = b.maxX;
+                if (y > b.maxY) y = b.maxY;
             });
 
             requestAnimationFrame(animatePinball);
