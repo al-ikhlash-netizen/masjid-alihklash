@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Infaq & Wakaf - Masjid Jami Al Ikhlash</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -12,6 +12,8 @@
         :root {
             --primary: #059669;
             --primary-hover: #047857;
+            --emerald-dark: #022C22;
+            --gold: #D4AF37;
             --bg-light: #F8FAFC;
             --text-dark: #1E293B;
             --text-muted: #64748B;
@@ -62,9 +64,10 @@
         .hero-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(to bottom, rgba(2,44,34,0.3), rgba(2,44,34,0.75));
+            background: linear-gradient(to bottom, rgba(2,44,34,0.35), rgba(2,44,34,0.75));
             padding: 16px;
             display: flex;
+            justify-content: space-between;
             align-items: flex-start;
         }
 
@@ -75,7 +78,22 @@
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
+        }
+
+        .back-link {
+            background: rgba(2, 44, 34, 0.72);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255,255,255,0.2);
         }
 
         /* Content Body */
@@ -92,7 +110,7 @@
             font-weight: 700;
             line-height: 1.4;
             color: var(--text-dark);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         /* Progress Card */
@@ -104,16 +122,84 @@
             border: 1px solid #E2E8F0;
         }
 
+        .kas-period-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-hover);
+            background: #D1FAE5;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
         .amount-collected {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: 800;
             color: var(--primary);
+            line-height: 1.2;
         }
 
         .amount-target {
             font-size: 12px;
             color: var(--text-muted);
             margin-bottom: 12px;
+        }
+
+        .kas-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .kas-mini-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 9px 11px;
+        }
+
+        .kas-mini-card.saldo-highlight {
+            background: #ECFDF5;
+            border-color: #6EE7B7;
+        }
+
+        .kas-mini-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .kas-mini-card.saldo-highlight .kas-mini-label {
+            color: var(--primary-hover);
+        }
+
+        .kas-mini-value {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .kas-mini-card.saldo-highlight .kas-mini-value {
+            color: var(--primary);
+        }
+
+        .progress-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .progress-label-row span:last-child {
+            color: var(--primary);
         }
 
         .progress-bar-bg {
@@ -127,7 +213,7 @@
         .progress-bar-fill {
             background: linear-gradient(90deg, #10B981, var(--primary));
             height: 100%;
-            width: 25.16%; /* (37.750.000 / 150.000.000) * 100 */
+            width: 77%; /* Progres Rangka & Atap Alderon: 110 m2 dari 143 m2 */
             border-radius: 10px;
             position: relative;
         }
@@ -149,7 +235,7 @@
         .stats-grid {
             display: flex;
             justify-content: space-between;
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--text-dark);
             font-weight: 600;
         }
@@ -225,6 +311,111 @@
             color: #475569;
         }
 
+        /* Kartu Rekapitulasi & Progres Tahapan */
+        .laporan-summary-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 18px;
+        }
+
+        .laporan-summary-box h4 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--emerald-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .rincian-kas-list {
+            list-style: none;
+            font-size: 12.5px;
+            color: #334155;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .rincian-kas-list li {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .rincian-kas-list li strong {
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .rincian-kas-list li span {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            display: block;
+        }
+
+        .tahap-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .tahap-card.highlight {
+            border-color: #10B981;
+            background: #F0FDF4;
+        }
+
+        .tahap-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .tahap-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .status-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-done {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-progress {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-running {
+            background: #E0F2FE;
+            color: #075985;
+        }
+
+        .tahap-desc {
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.45;
+        }
+
         /* Rekening & QRIS Box */
         .rekening-box {
             background: #ECFDF5;
@@ -237,7 +428,7 @@
 
         .qris-img {
             width: 100%;
-            max-width: 200px;
+            max-width: 220px;
             border-radius: 10px;
             margin-top: 10px;
             border: 1px solid #CBD5E1;
@@ -353,7 +544,7 @@
         /* STYLING UNTUK POP-UP SOCIAL PROOF (DONATUR TERAKHIR) */
         .toast-notification {
             position: fixed;
-            bottom: 85px; /* Tepat di atas tombol Donasi */
+            bottom: 85px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: rgba(255, 255, 255, 0.95);
@@ -416,24 +607,42 @@
     <div class="hero-banner">
         <img src="Fassad_masjid.png" alt="Fasad Masjid Jami Al Ikhlash">
         <div class="hero-overlay">
-            <span class="badge-tag">Program Wakaf & Infaq</span>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Beranda</a>
+            <span class="badge-tag">Program Wakaf &amp; Infaq</span>
         </div>
     </div>
 
     <!-- Isi Utama -->
     <div class="content-body">
-        <h1 class="campaign-title">Infaq Operasional & Pembangunan Masjid Jami Al-Ikhlash</h1>
+        <h1 class="campaign-title">Infaq Operasional &amp; Renovasi Masjid Jami Al-Ikhlash</h1>
 
-        <!-- Status Donasi (DIUPDATE SESUAI REQUEST) -->
+        <!-- Status Donasi & Rekapitulasi Kas Renovasi -->
         <div class="progress-box">
-            <div class="amount-collected">Rp 37.800.000</div>
-            <div class="amount-target">terkumpul dari target <strong>Rp 150.000.000</strong></div>
+            <span class="kas-period-tag">Rekapitulasi Kas Renovasi s/d 10 Des 2026</span>
+            <div class="amount-collected">Rp 52.950.000</div>
+            <div class="amount-target">total pemasukan dana renovasi &amp; wakaf atap</div>
+
+            <div class="kas-mini-grid">
+                <div class="kas-mini-card">
+                    <div class="kas-mini-label">Total Pengeluaran</div>
+                    <div class="kas-mini-value">Rp 49.512.000</div>
+                </div>
+                <div class="kas-mini-card saldo-highlight">
+                    <div class="kas-mini-label">Saldo Akhir Kas</div>
+                    <div class="kas-mini-value">Rp 3.438.000</div>
+                </div>
+            </div>
+
+            <div class="progress-label-row">
+                <span>Progres Atap Alderon (110 m² / 143 m²)</span>
+                <span>77%</span>
+            </div>
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill"></div>
             </div>
             <div class="stats-grid">
-                <span><b>57</b> Donatur</span>
-                <span><b>Tidak Terbatas</b> Hari</span>
+                <span><b>Sisa 33 m²</b> Atap Alderon</span>
+                <span><b>Tahap 3–4</b> dari 9 Tahapan</span>
             </div>
         </div>
 
@@ -449,13 +658,32 @@
 
         <!-- Tab Navigasi -->
         <div class="tab-menu">
-            <div class="tab-item active" onclick="switchTab('detail')">Keterangan</div>
-            <div class="tab-item" onclick="switchTab('update')">Kabar Terbaru</div>
+            <div class="tab-item active" onclick="switchTab('detail', this)">Keterangan</div>
+            <div class="tab-item" onclick="switchTab('update', this)">Kabar Terbaru</div>
         </div>
 
         <div id="tab-detail" class="tab-content">
-            <p>Mari bersama-sama mengambil bagian dalam investasi akhirat melalui infaq dan wakaf untuk <b>Masjid Jami Al-Ikhlash</b>.</p><br>
+            <p>Mari bersama-sama mengambil bagian dalam investasi akhirat melalui wakaf atap, infaq renovasi, dan operasional <b>Masjid Jami Al-Ikhlash</b>. Saat ini pengerjaan rangka baja ringan dan atap Alderon telah terpasang <b>110 m² dari total 143 m² (sisa 33 m²)</b> dengan saldo akhir kas renovasi sebesar <b>Rp 3.438.000</b>.</p><br>
             
+            <!-- RINGKASAN REKAPITULASI KAS RENOVASI -->
+            <div class="laporan-summary-box">
+                <h4><i class="fa-solid fa-file-invoice-dollar" style="color: var(--primary);"></i> Rekapitulasi Kas Renovasi (s/d 10 Des 2026)</h4>
+                <ul class="rincian-kas-list">
+                    <li>
+                        <strong>Total Pemasukan: Rp 52.950.000</strong>
+                        <span>Saldo Donasi Rp 19.800.000 • Wakaf Atap &amp; Infaq Rp 18.150.000 • Subsidi Silang Kas Rp 15.000.000</span>
+                    </li>
+                    <li>
+                        <strong>Total Pengeluaran: Rp 49.512.000</strong>
+                        <span>Rangka &amp; Atap Alderon Rp 21.490.000 • Kubah &amp; Grounding Rp 15.650.000 • Bongkar &amp; Puing Rp 10.250.000 • Operasional Rp 2.122.000</span>
+                    </li>
+                    <li style="background: #ECFDF5; border-color: #6EE7B7;">
+                        <strong style="color: var(--primary-hover);">Saldo Akhir Kas: Rp 3.438.000</strong>
+                        <span>Dialokasikan untuk penyelesaian sisa 33 m² atap Alderon serta kelanjutan tahapan renovasi berikutnya.</span>
+                    </li>
+                </ul>
+            </div>
+
             <!-- PETUNJUK INFAQ ONLINE MANUAL -->
             <div style="background: #F0FDF4; border-left: 4px solid var(--primary); padding: 14px; border-radius: 8px; margin-bottom: 20px;">
                 <p style="font-weight: 700; color: var(--primary); margin-bottom: 8px;"><i class="fa-solid fa-circle-info"></i> Petunjuk Infaq / Wakaf Online:</p>
@@ -473,11 +701,51 @@
                 
                 <p style="font-size: 12px; font-weight: 600; margin-top: 15px; margin-bottom: 5px;">ATAU SCAN QRIS DI BAWAH:</p>
                 <img src="1000020134.jpg" alt="QRIS Masjid Al Ikhlash" class="qris-img">
+                <p style="font-size: 11.5px; color: #475569; margin-top: 10px;">DKM Center: <b>0882-2616-5425</b></p>
             </div>
         </div>
 
         <div id="tab-update" class="tab-content" style="display: none;">
-            <p><b>[Mulai Program]</b> Penggalangan dana operasional dan pembangunan mulai dibuka. Jazakumullah khairan katsiran atas partisipasi jamaah sekalian.</p>
+            <div class="laporan-summary-box">
+                <h4><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> Progres 4 Tahapan Awal (dari 9 Tahapan)</h4>
+
+                <div class="tahap-card">
+                    <div class="tahap-header">
+                        <span class="tahap-title">1. Pembongkaran Kubah Lama</span>
+                        <span class="status-pill status-done">SELESAI 100%</span>
+                    </div>
+                    <p class="tahap-desc">Sesuai surat rekomendasi DPUTR untuk keamanan struktur bangunan.</p>
+                </div>
+
+                <div class="tahap-card">
+                    <div class="tahap-header">
+                        <span class="tahap-title">2. Pemasangan Kubah Pengganti &amp; Anti Petir</span>
+                        <span class="status-pill status-done">SELESAI 100%</span>
+                    </div>
+                    <p class="tahap-desc">Kubah diameter 2 m, tinggi 4 m, dudukan 4×4 m, &amp; kabel grounding anti petir 23 m.</p>
+                </div>
+
+                <div class="tahap-card highlight">
+                    <div class="tahap-header">
+                        <span class="tahap-title">3. Rangka Baja Ringan &amp; Atap Alderon</span>
+                        <span class="status-pill status-progress">PROGRES 77%</span>
+                    </div>
+                    <p class="tahap-desc">Terpasang 110 m² dari total 143 m² (sisa 33 m²).</p>
+                </div>
+
+                <div class="tahap-card">
+                    <div class="tahap-header">
+                        <span class="tahap-title">4. Perapian &amp; Penataan Ulang Listrik Lt. 2</span>
+                        <span class="status-pill status-running">BERJALAN</span>
+                    </div>
+                    <p class="tahap-desc">Penataan jalur kabel &amp; instalasi kelistrikan Lantai 2.</p>
+                </div>
+
+                <p style="font-size: 12px; color: var(--primary-hover); font-weight: 600; text-align: center; background: #ECFDF5; padding: 8px 10px; border-radius: 8px; margin-top: 8px;">
+                    Tahap 5 s/d Tahap 9 akan dilanjutkan secara bertahap.
+                </p>
+            </div>
+            <p style="font-size: 12.5px; color: #64748B;">Jazakumullahu Khairan Katsiran atas dukungan wakaf &amp; infaq jamaah. Info lanjut hubungi <b>DKM Center: 0882-2616-5425</b>.</p>
         </div>
     </div>
 
@@ -515,7 +783,7 @@
 
         <div class="form-group">
             <label>Atau Nominal Lain (Rp)</label>
-            <input type="number" id="customNominal" class="form-control" placeholder="Masukkan jumlah nominal">
+            <input type="number" inputmode="numeric" id="customNominal" class="form-control" placeholder="Masukkan jumlah nominal">
         </div>
 
         <div class="form-group">
@@ -550,7 +818,7 @@
         { name: "Hamba Allah", amount: "50.000", method: "Transfer" },
         { name: "Orang Baik", amount: "20.000", method: "QRIS" },
         { name: "Gampil Collection", amount: "50.000", method: "QRIS" }
-    ]
+    ];
 
     let currentDonorIndex = 0;
     const toast = document.getElementById('donor-toast');
@@ -560,33 +828,25 @@
     function showNextDonor() {
         if (recentDonors.length === 0) return;
         
-        // Ambil data donatur
         const donor = recentDonors[currentDonorIndex];
-        
-        // Update teks pop-up
         toastText.innerHTML = `<strong>${donor.name}</strong> baru saja berinfaq <strong>Rp ${donor.amount}</strong>`;
         toastMethod.innerHTML = `via ${donor.method} • Baru saja`;
         
-        // Munculkan toast dengan animasi
         toast.classList.add('show');
         
-        // Sembunyikan setelah 4.5 detik
         setTimeout(() => {
             toast.classList.remove('show');
         }, 4500);
         
-        // Lanjut ke indeks donatur berikutnya, ulangi jika habis
         currentDonorIndex = (currentDonorIndex + 1) % recentDonors.length;
     }
 
-    // Jalankan rotasi pop-up (muncul otomatis setiap 7 detik)
     window.onload = function() {
         setTimeout(() => {
             showNextDonor();
             setInterval(showNextDonor, 7000);
-        }, 1500); // Penundaan awal sebelum pop-up pertama muncul
+        }, 1500);
     };
-
 
     // --- FUNGSI BAWAAN FORMULIR ---
     function openModal() {
@@ -603,17 +863,14 @@
         document.getElementById('customNominal').value = value;
     }
 
-    function switchTab(tabName) {
+    function switchTab(tabName, el) {
         document.querySelectorAll('.tab-item').forEach(item => item.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
         
-        if(tabName === 'detail') {
-            event.target.classList.add('active');
-            document.getElementById('tab-detail').style.display = 'block';
-        } else {
-            event.target.classList.add('active');
-            document.getElementById('tab-update').style.display = 'block';
+        if (el) {
+            el.classList.add('active');
         }
+        document.getElementById('tab-' + tabName).style.display = 'block';
     }
 
     function submitDonation() {
