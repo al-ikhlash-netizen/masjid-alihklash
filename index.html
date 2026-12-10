@@ -231,7 +231,7 @@
 
         /* RENOVASI & DONASI */
         .renovasi-section { background: var(--white); }
-        .renovasi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: stretch; } 
+        .renovasi-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 50px; align-items: start; } 
         
         .renovasi-title { font-size: 1.6rem; margin-bottom: 25px; color: var(--emerald-dark); }
         .desc-renovasi { color: var(--text-soft); text-align: justify; margin-bottom: 30px; font-size: 1.05rem; line-height: 1.7; }
@@ -240,21 +240,50 @@
         .gallery-renovasi img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: var(--shadow-soft); transition: transform 0.5s ease; }
         .gallery-renovasi img:hover { transform: scale(1.05); z-index: 2; position: relative; box-shadow: var(--shadow-hover); }
 
-        .donasi-card { background: var(--emerald-dark); color: var(--white); border-radius: var(--radius-lg); padding: 50px; position: relative; overflow: hidden; box-shadow: 0 25px 50px rgba(2, 44, 34, 0.25); height: 100%; display: flex; flex-direction: column; justify-content: center; }
-        .donasi-card::after { content: ''; position: absolute; top: -50px; right: -50px; width: 250px; height: 250px; background: var(--emerald-main); border-radius: 50%; opacity: 0.2; }
-        .title-donasi { font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; color: var(--primary-gold); }
-        .donasi-amount { font-size: 3.5rem; font-family: 'Marcellus', serif; color: var(--primary-gold); font-weight: bold; line-height: 1.1; margin: 20px 0; }
-        .desc-donasi { font-size: 1.05rem; line-height: 1.7; opacity: 0.9; margin-bottom: 30px; }
+        .donasi-card { background: var(--emerald-dark); color: var(--white); border-radius: var(--radius-lg); padding: 38px 34px; position: relative; overflow: hidden; box-shadow: 0 25px 50px rgba(2, 44, 34, 0.25); display: flex; flex-direction: column; }
+        .donasi-card::after { content: ''; position: absolute; top: -50px; right: -50px; width: 250px; height: 250px; background: var(--emerald-main); border-radius: 50%; opacity: 0.2; pointer-events: none; }
+
+        /* REKAPITULASI KAS RENOVASI (LAPISAN 1) */
+        .rekap-kas-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 18px; padding: 22px; margin-bottom: 24px; position: relative; z-index: 2; }
+        .rekap-header-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); color: var(--emerald-dark); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 6px 16px; border-radius: 50px; margin-bottom: 18px; }
+        .kas-block { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .kas-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; color: var(--light-gold); margin-bottom: 4px; }
+        .kas-nominal-utama { font-size: 2.3rem; font-family: 'Marcellus', serif; color: var(--primary-gold); font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+        .kas-nominal-keluar { font-size: 1.65rem; font-family: 'Marcellus', serif; color: var(--white); font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+        .kas-rincian { font-size: 0.8rem; color: #CBD5E1; line-height: 1.55; }
+        .kas-saldo-banner { background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), rgba(16, 185, 129, 0.16)); border: 1px solid var(--primary-gold); border-radius: 12px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .kas-saldo-banner span { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--light-gold); }
+        .kas-saldo-banner strong { font-family: 'Marcellus', serif; font-size: 1.55rem; color: var(--primary-gold); font-weight: 700; }
+
+        /* PROGRES 4 TAHAPAN AWAL (LAPISAN 2) */
+        .progres-tahapan-box { position: relative; z-index: 2; margin-bottom: 24px; }
+        .tahapan-title-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .tahapan-title-bar h4 { color: var(--primary-gold); font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; display: flex; align-items: center; gap: 8px; }
+        .tahapan-title-bar span { font-size: 0.75rem; color: #CBD5E1; background: rgba(255,255,255,0.08); padding: 3px 10px; border-radius: 20px; }
+
+        .tahap-list { display: flex; flex-direction: column; gap: 10px; }
+        .tahap-item { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 12px; padding: 13px 15px; transition: 0.3s; }
+        .tahap-item.tahap-highlight { border-color: rgba(212, 175, 55, 0.45); background: rgba(212, 175, 55, 0.07); }
+        .tahap-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 5px; }
+        .tahap-name { font-size: 0.88rem; font-weight: 600; color: var(--white); line-height: 1.4; }
+        .badge-status { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.4px; flex-shrink: 0; }
+        .badge-selesai { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .badge-progres { background: var(--primary-gold); color: var(--emerald-dark); }
+        .badge-berjalan { background: rgba(251, 230, 162, 0.16); color: var(--light-gold); border: 1px solid rgba(251, 230, 162, 0.4); }
+        .tahap-desc { font-size: 0.8rem; color: #CBD5E1; line-height: 1.5; margin: 0; }
         
-        .progress-container { width: 100%; height: 14px; background: rgba(255,255,255,0.1); border-radius: 20px; margin: 30px 0 15px; overflow: hidden; }
-        .progress-bar { width: 56.41%; height: 100%; background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold)); border-radius: 20px; position: relative; }
-        .progress-bar::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%); animation: shimmer 2s infinite; }
+        .progress-container { width: 100%; height: 10px; background: rgba(255,255,255,0.12); border-radius: 20px; margin: 10px 0 4px; overflow: hidden; }
+        .progress-bar { width: 77%; height: 100%; background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold)); border-radius: 20px; position: relative; }
+        .progress-bar::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); animation: shimmer 2s infinite; }
         @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
         
-        .progress-text { font-size: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        .tahap-note { margin-top: 12px; font-size: 0.78rem; color: var(--light-gold); text-align: center; background: rgba(255, 255, 255, 0.05); border: 1px dashed rgba(212, 175, 55, 0.35); border-radius: 8px; padding: 7px 12px; }
 
-        .qris-box { background: var(--white); padding: 15px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 30px; color: var(--emerald-dark); }
+        /* QRIS & FOOTER KARTU (LAPISAN 3) */
+        .qris-box { background: var(--white); padding: 14px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; color: var(--emerald-dark); position: relative; z-index: 2; }
         .qris-box img { width: 100%; max-width: 480px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .donasi-card-footer { margin-top: 14px; text-align: center; font-size: 0.78rem; color: #CBD5E1; line-height: 1.5; position: relative; z-index: 2; }
+        .donasi-card-footer strong { color: var(--primary-gold); }
 
         /* ARTIKEL CARD STYLES */
         .article-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; align-items: stretch; margin-bottom: 40px; }
@@ -377,11 +406,16 @@
             .gallery-renovasi { gap: 10px; }
             .gallery-renovasi img { height: 140px; border-radius: 12px; }
 
-            .donasi-card { padding: 30px 20px; } 
-            .title-donasi { font-size: 0.8rem; letter-spacing: 1px; }
-            .donasi-amount { font-size: 2.2rem; margin: 15px 0; }
-            .desc-donasi { font-size: 0.85rem; margin-bottom: 20px; }
-            .progress-text { font-size: 0.85rem; }
+            .donasi-card { padding: 24px 18px; } 
+            .rekap-kas-box { padding: 16px 14px; }
+            .rekap-header-badge { font-size: 0.7rem; padding: 5px 12px; }
+            .kas-nominal-utama { font-size: 1.85rem; }
+            .kas-nominal-keluar { font-size: 1.4rem; }
+            .kas-rincian { font-size: 0.75rem; }
+            .kas-saldo-banner strong { font-size: 1.35rem; }
+            .tahap-top { flex-direction: column; gap: 4px; }
+            .tahap-name { font-size: 0.84rem; }
+            .tahap-desc { font-size: 0.76rem; }
 
             .form-doa { padding: 25px 20px; }
             .form-control { padding: 12px 15px; font-size: 0.9rem; margin-bottom: 15px !important; }
@@ -774,7 +808,7 @@
             <div data-aos="fade-right">
                 <h3 class="renovasi-title"><i class="fa-solid fa-person-digging" style="color: var(--emerald-main);"></i> Dokumentasi Progress</h3>
                 <p class="desc-renovasi">
-                    Bapak/Ibu Jamaah yang dirahmati Allah, berikut adalah dokumentasi dari kondisi terkini Sketsa Rencana design kubah dan progres pemasangan kubah baru yang telah kami selesaikan prosesnya. Kini kita sedang menggodok rencana renovasi phase 3 & 4 yaitu pemasangan rangka atap dan atap spandek pasir disekeliling kubah.
+                    Bapak/Ibu Jamaah yang dirahmati Allah, Alhamdulillah tahap pembongkaran kubah lama (sesuai rekomendasi DPUTR) serta pemasangan kubah pengganti berdiameter 2 meter, tinggi 4 meter, dan kabel grounding anti petir 23 meter telah rampung 100%. Saat ini pengerjaan pemasangan rangka baja ringan dan atap Alderon telah mencapai 110 m² dari total 143 m² (77%, tersisa 33 m²) beriringan dengan penataan jalur instalasi listrik Lantai 2.
                 </p>
                 <div class="gallery-renovasi">
                     <img src="Renovasi1.jpg" alt="Kubah Pesanan" loading="lazy" decoding="async">
@@ -786,22 +820,91 @@
 
             <div id="kas-renovasi" data-aos="fade-left">
                 <div class="donasi-card">
-                    <div class="title-donasi">Total Dana Terkumpul</div>
-                    <div class="donasi-amount">Rp 37.750.000</div>
-                    <p class="desc-donasi">
-                        Pos dana khusus ini dialokasikan sepenuhnya untuk pemeliharaan fisik jangka panjang serta proyek perluasan Masjid Jami' Al-Ikhlash.
-                    </p>
-                    
-                    <div class="progress-container">
-                        <div class="progress-bar"></div>
-                    </div>
-                    <div class="progress-text">
-                        <span><i class="fa-solid fa-chart-line"></i> Terkumpul 56,41%</span>
-                        <span style="color: var(--primary-gold);">Target Phase 1-9</span>
+                    <!-- LAPISAN 1: REKAPITULASI KAS RENOVASI -->
+                    <div class="rekap-kas-box">
+                        <div class="rekap-header-badge">
+                            <i class="fa-solid fa-file-invoice-dollar"></i> Rekapitulasi Kas Renovasi (s/d 10 Des 2026)
+                        </div>
+
+                        <div class="kas-block">
+                            <div class="kas-label">Total Pemasukan</div>
+                            <div class="kas-nominal-utama">Rp 52.950.000</div>
+                            <p class="kas-rincian">
+                                Saldo Donasi Rp 19.800.000 • Wakaf Atap &amp; Infaq Rp 18.150.000 • Subsidi Silang Kas Rp 15.000.000
+                            </p>
+                        </div>
+
+                        <div class="kas-block">
+                            <div class="kas-label">Total Pengeluaran</div>
+                            <div class="kas-nominal-keluar">Rp 49.512.000</div>
+                            <p class="kas-rincian">
+                                Rangka &amp; Atap Alderon Rp 21.490.000 • Kubah &amp; Grounding Rp 15.650.000 • Bongkar &amp; Puing Rp 10.250.000 • Operasional Rp 2.122.000
+                            </p>
+                        </div>
+
+                        <div class="kas-saldo-banner">
+                            <span>Saldo Akhir Kas</span>
+                            <strong>Rp 3.438.000</strong>
+                        </div>
                     </div>
 
+                    <!-- LAPISAN 2: PROGRES 4 TAHAPAN AWAL -->
+                    <div class="progres-tahapan-box">
+                        <div class="tahapan-title-bar">
+                            <h4><i class="fa-solid fa-list-check"></i> Progres 4 Tahapan Awal</h4>
+                            <span>Dari 9 Tahapan Renovasi</span>
+                        </div>
+
+                        <div class="tahap-list">
+                            <div class="tahap-item">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">1. Pembongkaran Kubah Lama</div>
+                                    <span class="badge-status badge-selesai">SELESAI 100%</span>
+                                </div>
+                                <p class="tahap-desc">Sesuai surat rekomendasi DPUTR untuk keamanan struktur bangunan.</p>
+                            </div>
+
+                            <div class="tahap-item">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">2. Pemasangan Kubah Pengganti &amp; Anti Petir</div>
+                                    <span class="badge-status badge-selesai">SELESAI 100%</span>
+                                </div>
+                                <p class="tahap-desc">Kubah diameter 2 m, tinggi 4 m, dudukan 4×4 m, &amp; kabel grounding anti petir 23 m.</p>
+                            </div>
+
+                            <div class="tahap-item tahap-highlight">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">3. Rangka Baja Ringan &amp; Atap Alderon</div>
+                                    <span class="badge-status badge-progres">PROGRES 77%</span>
+                                </div>
+                                <p class="tahap-desc">Terpasang 110 m² dari total 143 m² (sisa 33 m²).</p>
+                                <div class="progress-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                            </div>
+
+                            <div class="tahap-item">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">4. Perapian &amp; Penataan Ulang Listrik Lt. 2</div>
+                                    <span class="badge-status badge-berjalan">BERJALAN</span>
+                                </div>
+                                <p class="tahap-desc">Penataan jalur kabel &amp; instalasi kelistrikan Lantai 2.</p>
+                            </div>
+                        </div>
+
+                        <div class="tahap-note">
+                            Tahap 5 s/d Tahap 9 akan dilanjutkan secara bertahap.
+                        </div>
+                    </div>
+
+                    <!-- LAPISAN 3: QRIS & REKENING BSI -->
                     <div class="qris-box">
                         <img src="1000022414_2.png?v=2" alt="Banner Salurkan Donasi & QRIS Masjid Al Ikhlash" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="donasi-card-footer">
+                        Jazakumullahu Khairan Katsiran atas dukungan wakaf &amp; infaq jamaah.<br>
+                        <strong>DKM Center: 0882-2616-5425</strong>
                     </div>
                 </div>
             </div>
@@ -895,7 +998,7 @@
             
             <div class="footer-bottom" id="developer-portfolio">
                 <p style="font-size: 0.9rem; max-width: 750px; margin: 0 auto; color: #94A3B8;">
-                    Website dirancang & dikembangkan oleh <strong>SEKRETARIAT DKM</strong>. Bagi Anda yang berminat membuat aplikasi kustom seperti ini, kami siap membantu khidmah digital Anda.
+                    Website dirancang &amp; dikembangkan oleh <strong>SEKRETARIAT DKM</strong>. Bagi Anda yang berminat membuat aplikasi kustom seperti ini, kami siap membantu khidmah digital Anda.
                 </p>
                 <a href="https://adeharya.github.io/flyer-jasa-programing-" class="btn-dev" target="_blank" rel="noopener">
                     <i class="fa-solid fa-laptop-code"></i> LIHAT PORTOFOLIO
