@@ -10,18 +10,35 @@
       gtag('config', 'G-J1LBZ73CV1');
     </script>
 
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3067092071839243" crossorigin="anonymous"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LPJ DKM Periode 2024–2027 - Masjid Jami' Al-Ikhlash</title>
+    <title>Masjid Jami' Al-Ikhlash - Sangkanhurip</title>
 
+    <!-- Favicon & App Icon -->
     <link rel="icon" href="Logo-dkm.jpg" type="image/jpeg">
     <link rel="apple-touch-icon" href="Logo-dkm.jpg">
 
+    <!-- SEO & Open Graph Meta Tags -->
+    <meta name="description" content="Pusat Ibadah Modern Ramah Jama'ah. Website resmi Masjid Jami' Al-Ikhlash Sangkanhurip. Informasi jadwal sholat, kegiatan, laporan keuangan, LPJ DKM, dan layanan masjid.">
+    <meta property="og:title" content="Masjid Jami' Al-Ikhlash - Sangkanhurip">
+    <meta property="og:description" content="Pusat Ibadah Modern Ramah Jama'ah. Kunjungi website kami untuk info kegiatan, layanan, dan transparansi masjid.">
+    <meta property="og:image" content="https://al-ikhlash.online/Fassad_masjid.png"> 
+    <meta property="og:url" content="https://al-ikhlash.online">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
     <style>
         :root {
             --emerald-dark: #022C22;
@@ -36,954 +53,1138 @@
             --text-soft: #475569;
             --border-color: #E2E8F0;
             --danger-red: #DC2626;
-            --shadow-soft: 0 10px 35px -10px rgba(2, 44, 34, 0.1);
+            --shadow-soft: 0 10px 40px -10px rgba(4, 120, 87, 0.08);
+            --shadow-hover: 0 20px 50px -10px rgba(4, 120, 87, 0.15);
+            --radius-md: 16px;
+            --radius-lg: 24px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.7;
-            font-size: 0.94rem;
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-light); 
+            color: var(--text-dark); 
+            line-height: 1.8; 
+            font-size: 0.95rem; 
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
-        h1, h2, h3, h4 { font-family: 'Marcellus', serif; color: var(--emerald-dark); }
+        h1, h2, h3, h4, h5 { font-family: 'Marcellus', serif; color: var(--emerald-dark); }
 
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+        section { padding: 120px 0; position: relative; }
+        .max-width-container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-subtitle { display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--emerald-main); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 16px; padding: 8px 20px; background: rgba(16, 185, 129, 0.1); border-radius: 50px; }
+        .section-title { font-size: 2.6rem; color: var(--emerald-dark); font-weight: 700; margin-bottom: 20px; }
+        .section-desc { color: var(--text-soft); max-width: 650px; margin: 0 auto; font-size: 1.05rem; }
 
-        /* HEADER */
-        header {
-            background: rgba(2, 44, 34, 0.98);
-            padding: 0 28px;
-            height: 86px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid var(--primary-gold);
-            gap: 15px;
+        /* HEADER & NAVIGATION */
+        header { 
+            background: rgba(2, 44, 34, 0.98); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 0 40px; 
+            height: 95px;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            gap: 20px;
         }
-        .header-logo-group { display: flex; align-items: center; gap: 13px; }
-        .header-logo-group img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 2px solid var(--primary-gold);
-            background: var(--white);
-            padding: 2px;
-            object-fit: cover;
-        }
-        .nama-masjid {
-            font-family: 'Marcellus', serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            letter-spacing: 1.2px;
+        .header-logo-group { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+        .header-logo-group img { width: 55px; height: 55px; border-radius: 50%; border: 2px solid var(--primary-gold); background: var(--white); padding: 2px; object-fit: cover; }
+        .header-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.3; }
+        .nama-masjid { 
+            font-family: 'Marcellus', serif; 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            letter-spacing: 1.5px;
             background: linear-gradient(90deg, #FFFFFF 0%, var(--light-gold) 50%, var(--primary-gold) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.2;
-        }
-        .alamat-masjid { font-size: 0.7rem; color: #E2E8F0; }
-        .btn-back-home {
-            background: rgba(212, 175, 55, 0.14);
-            color: var(--light-gold);
-            border: 1px solid var(--primary-gold);
-            text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.3s;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            margin-bottom: 2px;
             white-space: nowrap;
         }
-        .btn-back-home:hover {
-            background: var(--primary-gold);
-            color: var(--emerald-dark);
-        }
 
-        /* HERO LPJ */
-        .lpj-hero {
-            background: linear-gradient(135deg, #022C22 0%, #044E3B 100%);
-            color: var(--white);
-            padding: 58px 0 74px;
-            text-align: center;
-            position: relative;
-            border-bottom: 4px solid var(--primary-gold);
-        }
-        .periode-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(212, 175, 55, 0.16);
-            border: 1px solid var(--primary-gold);
-            color: var(--light-gold);
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-        .lpj-hero h1 {
-            color: var(--white);
-            font-size: 2.35rem;
-            line-height: 1.25;
-            margin-bottom: 14px;
-        }
-        .lpj-hero h1 span { color: var(--primary-gold); }
-        .lpj-hero p {
-            max-width: 740px;
-            margin: 0 auto;
-            color: #CBD5E1;
-            font-size: 0.98rem;
-        }
+        .alamat-masjid { font-size: 0.72rem; color: #E2E8F0; font-weight: 400; font-family: 'Poppins', sans-serif; white-space: nowrap; }
+        .id-masjid { font-size: 0.7rem; color: var(--primary-gold); font-weight: 600; font-family: 'Poppins', sans-serif; margin-top: 2px; white-space: nowrap; }
 
-        /* TAB NAVIGATION */
-        .tab-wrapper {
-            margin-top: -32px;
-            position: relative;
-            z-index: 20;
-            margin-bottom: 34px;
-        }
-        .tab-bar {
-            background: var(--white);
-            border-radius: 18px;
-            padding: 10px;
-            box-shadow: 0 15px 35px rgba(2, 44, 34, 0.12);
-            border: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-        }
-        .tab-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 12px;
-            padding: 12px 14px;
-            cursor: pointer;
-            text-align: center;
-            transition: 0.25s;
-            font-family: 'Poppins', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-        }
-        .tab-btn:hover { background: #F1F5F9; }
-        .tab-btn.active {
-            background: var(--emerald-dark);
-            border-color: var(--primary-gold);
-            color: var(--white);
-            box-shadow: 0 8px 20px rgba(2, 44, 34, 0.2);
-        }
-        .tab-btn .t-main {
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--emerald-dark);
-        }
-        .tab-btn.active .t-main { color: var(--primary-gold); }
-        .tab-btn .t-sub {
-            font-size: 0.72rem;
-            color: var(--text-soft);
-            font-weight: 500;
-        }
-        .tab-btn.active .t-sub { color: #E2E8F0; }
+        .header-nav { flex-grow: 1; display: flex; justify-content: flex-end; }
+        .header-nav ul { list-style: none; display: flex; gap: 22px; align-items: center; margin: 0; padding: 0; }
+        .header-nav a { color: var(--white); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: 0.3s; opacity: 0.88; white-space: nowrap; }
+        .header-nav a:hover { color: var(--primary-gold); opacity: 1; }
 
-        .tab-panel { display: none; animation: fadeIn 0.35s ease; }
-        .tab-panel.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-toggle { display: none; background: transparent; border: none; color: var(--white); font-size: 1.8rem; cursor: pointer; }
 
-        /* SECTION CARD */
-        .report-card {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 32px;
-            box-shadow: var(--shadow-soft);
-            border: 1px solid var(--border-color);
-            margin-bottom: 28px;
-        }
-        .report-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 16px;
-            padding-bottom: 20px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .report-top-bar h2 { font-size: 1.65rem; margin-bottom: 4px; }
-        .report-top-bar p { font-size: 0.88rem; color: var(--text-soft); }
+        /* RUNNING TEXT HEADER */
+        .marquee-header-box { background: linear-gradient(90deg, var(--emerald-dark), var(--emerald-main)); color: var(--white); padding: 10px 0; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.15); border-bottom: 2px solid var(--primary-gold); }
+        .marquee-text-middle { display: inline-block; white-space: nowrap; animation: marquee 35s linear infinite; padding-left: 100%; font-size: 0.95rem; font-weight: 500; letter-spacing: 1px; will-change: transform; }
+        @keyframes marquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
 
-        .btn-download-pdf {
-            background: var(--emerald-dark);
-            color: var(--primary-gold);
-            border: 1px solid var(--primary-gold);
-            text-decoration: none;
-            padding: 10px 18px;
-            border-radius: 10px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.3s;
-            white-space: nowrap;
-        }
-        .btn-download-pdf:hover {
-            background: var(--emerald-main);
-            color: var(--white);
-            border-color: var(--emerald-main);
-        }
+        /* JADWAL SHOLAT SEJADAH PREMIUM */
+        .sholat-section { background: linear-gradient(180deg, rgba(2, 44, 34, 0.98) 0%, #04392b 100%); padding: 15px 0 25px; border-bottom: 3px solid var(--primary-gold); color: var(--white); position: relative; z-index: 10; overflow: hidden; }
+        .sejadah-watermark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%); z-index: 1; pointer-events: none; }
+        .sejadah-icon-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 25rem; color: var(--primary-gold); opacity: 0.03; z-index: 1; pointer-events: none; }
 
-        /* KPI METRIC CARDS */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-        .kpi-box {
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 18px;
-        }
-        .kpi-box.highlight {
-            background: var(--emerald-dark);
-            color: var(--white);
-            border-color: var(--primary-gold);
-        }
-        .kpi-label {
-            font-size: 0.76rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 600;
-            color: var(--text-soft);
-            margin-bottom: 6px;
-        }
-        .kpi-box.highlight .kpi-label { color: var(--light-gold); }
-        .kpi-value {
-            font-family: 'Marcellus', serif;
-            font-size: 1.55rem;
-            font-weight: 700;
-            color: var(--emerald-dark);
-            line-height: 1.2;
-            margin-bottom: 4px;
-        }
-        .kpi-box.highlight .kpi-value { color: var(--primary-gold); }
-        .kpi-note { font-size: 0.78rem; color: var(--text-soft); }
-        .kpi-box.highlight .kpi-note { color: #CBD5E1; }
+        .sholat-header-wrapper { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; position: relative; z-index: 2;}
+        .sholat-title { color: var(--white); font-size: 1.5rem; margin-bottom: 0px; display: flex; align-items: center; gap: 10px;}
+        
+        .clock-display { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 6px 18px; border-radius: 50px; display: inline-block; box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center;}
+        .adzan-countdown { font-size: 0.9rem; font-weight: 500; color: var(--primary-gold); margin-top: 2px; }
+        
+        .sholat-cards { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; z-index: 2;}
+        .sholat-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 10px; min-width: 105px; text-align: center; transition: all 0.3s ease; }
+        .sholat-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.12); }
+        .sholat-card.active-time { background: var(--primary-gold); border-color: var(--primary-gold); color: var(--emerald-dark); transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 15px rgba(212, 175, 55, 0.4); }
+        .sholat-card.active-time .s-name, .sholat-card.active-time .s-time { color: var(--emerald-dark); }
+        .s-name { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--light-gold); margin-bottom: 3px; font-weight: 600; }
+        .s-time { font-size: 1.25rem; font-weight: 700; font-family: 'Marcellus', serif; }
+        
+        /* JADWAL IMAM & KHATIB (MIMBAR PREMIUM) */
+        .jumat-info-card { background: linear-gradient(135deg, rgba(2, 44, 34, 0.65) 0%, rgba(212,175,55,0.1) 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 16px; padding: 25px 20px; margin: 25px auto 0; max-width: 480px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.3), inset 0 0 20px rgba(212, 175, 55, 0.05); position: relative; overflow: hidden; z-index: 2; }
+        .jumat-watermark { position: absolute; bottom: -20px; right: -10px; font-size: 8rem; color: var(--primary-gold); opacity: 0.07; z-index: 0; transform: rotate(-10deg); pointer-events: none; }
+        .jumat-info-card::before { content: '\f66f'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: -10px; left: -10px; font-size: 6rem; color: var(--primary-gold); opacity: 0.05; z-index: 0; transform: rotate(15deg); pointer-events: none; }
+        .jumat-info-card h4 { color: rgba(255,255,255,0.8); font-size: 0.75rem; margin-bottom: 15px; font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: 3px; position: relative; z-index: 2; }
+        .jumat-info-card h4::after { content: ''; display: block; width: 50px; height: 2px; background: linear-gradient(90deg, transparent, var(--primary-gold), transparent); margin: 10px auto 0; }
+        .jumat-details { position: relative; z-index: 2; }
+        .jumat-details strong { display: inline-block; font-family: 'Marcellus', serif; font-size: 1.35rem; text-transform: uppercase; color: var(--primary-gold); letter-spacing: 1.5px; text-shadow: 0 4px 10px rgba(0,0,0,0.5); font-weight: 700; padding: 8px 30px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 50px; box-shadow: inset 0 0 10px rgba(212,175,55,0.05); white-space: nowrap; }
 
-        /* SUBHEADING */
-        .sub-heading {
-            font-size: 1.2rem;
-            margin: 26px 0 14px;
-            padding-left: 12px;
-            border-left: 4px solid var(--primary-gold);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        /* HERO SECTION */
+        .hero { position: relative; min-height: 650px; background: url('1000022555.png?v=2') center/cover no-repeat fixed; display: flex; align-items: center; justify-content: center; text-align: center; padding: 100px 0; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(2, 44, 34, 0.75), rgba(2, 44, 34, 0.9)); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; max-width: 950px; padding: 0 24px; width: 100%; }
+        .hero-title { font-size: 3.8rem; color: var(--white); margin-bottom: 25px; font-weight: 700; line-height: 1.2; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .hero-title span { color: var(--primary-gold); }
+        .hero-desc { font-size: 1.15rem; color: #E2E8F0; max-width: 700px; margin: 0 auto 45px; line-height: 1.8; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: var(--primary-gold); color: var(--emerald-dark); padding: 16px 35px; border-radius: 10px; font-weight: 600; font-size: 1.05rem; text-decoration: none; transition: 0.3s; box-shadow: 0 10px 25px rgba(212,175,55,0.3); }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(212,175,55,0.5); background: var(--white); }
+        .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); padding: 16px 35px; border-radius: 10px; font-weight: 600; font-size: 1.05rem; text-decoration: none; transition: 0.3s; }
+        .btn-secondary:hover { background: var(--white); color: var(--emerald-dark); transform: translateY(-5px); }
 
-        /* TABLES */
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 22px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-            min-width: 620px;
-        }
-        thead { background: var(--emerald-dark); color: var(--white); }
-        th {
-            padding: 12px 14px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 0.8rem;
-            letter-spacing: 0.4px;
-            white-space: nowrap;
-        }
-        td {
-            padding: 11px 14px;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-dark);
-            vertical-align: top;
-        }
-        tbody tr:nth-child(even) { background: #F8FAFC; }
-        tbody tr.row-total {
-            background: #ECFDF5;
-            font-weight: 700;
-            color: var(--emerald-dark);
-        }
-        .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .surplus { color: var(--emerald-main); font-weight: 600; }
-        .defisit { color: var(--danger-red); font-weight: 600; }
+        /* TICKER SPONSORSHIP PREMIUM (Hero Section) & BADGE & ANIMASI */
+        .premium-ticker-container { position: relative; overflow: hidden; display: flex; align-items: center; background: rgba(2, 44, 34, 0.72); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 50px; margin: 40px auto 0; max-width: 850px; width: 100%; padding: 6px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .premium-ticker-container::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent); transform: rotate(30deg); animation: shineEffect 4s infinite; pointer-events: none; z-index: 1; }
+        @keyframes shineEffect { 0% { transform: translateX(-100%) rotate(30deg); } 20%, 100% { transform: translateX(100%) rotate(30deg); } }
+        
+        .premium-ticker-container:hover { background: rgba(2, 44, 34, 0.85); border-color: rgba(212, 175, 55, 0.7); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .premium-ticker-label { background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); color: var(--emerald-dark); font-weight: 700; font-size: 0.85rem; padding: 10px 22px; border-radius: 40px; display: flex; align-items: center; gap: 8px; white-space: nowrap; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); z-index: 2; position: relative; }
+        
+        .badge-klik { background: var(--danger-red); color: var(--white); font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; margin-left: 6px; letter-spacing: 0.5px; animation: pulseBadge 1.8s infinite; display: inline-flex; align-items: center; gap: 3px; }
+        @keyframes pulseBadge { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); } 50% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); } }
+        
+        .premium-ticker-scroll { flex-grow: 1; overflow: hidden; position: relative; margin: 0 15px; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); z-index: 2; }
+        .premium-ticker-track { display: inline-flex; animation: scroll-premium 25s linear infinite; will-change: transform; }
+        .premium-ticker-container:hover .premium-ticker-track { animation-play-state: paused; }
+        .p-ticker-item { color: var(--white); font-size: 0.95rem; font-weight: 500; padding: 0 25px; white-space: nowrap; display: flex; align-items: center; gap: 10px; border-right: 1px solid rgba(255,255,255,0.1); }
+        .premium-ticker-arrow { width: 38px; height: 38px; border-radius: 50%; background: rgba(212, 175, 55, 0.15); color: var(--primary-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 5px; transition: 0.3s; z-index: 2; position: relative; }
+        .premium-ticker-container:hover .premium-ticker-arrow { background: var(--primary-gold); color: var(--emerald-dark); transform: translateX(3px); }
+        @keyframes scroll-premium { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
 
-        /* TWO COLUMN BREAKDOWN */
-        .two-col-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 10px;
-        }
-        .detail-panel {
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 20px;
-        }
-        .detail-panel h4 {
-            font-size: 1.08rem;
-            margin-bottom: 12px;
-            color: var(--emerald-dark);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-        .detail-list li {
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px 14px;
-            font-size: 0.84rem;
-        }
-        .detail-list-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            font-weight: 700;
-            color: var(--emerald-dark);
-            margin-bottom: 4px;
-        }
-        .detail-list p { font-size: 0.8rem; color: var(--text-soft); line-height: 1.5; }
+        /* SAMBUTAN / MUTIARA HIKMAH */
+        .hikmah-wrapper { position: relative; z-index: 10; margin-top: -60px; padding: 0 24px; }
+        .hikmah-card { background: var(--white); max-width: 950px; margin: 0 auto; border-radius: var(--radius-lg); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); padding: 40px 50px; display: flex; align-items: center; gap: 30px; border-bottom: 5px solid var(--primary-gold); }
+        .hikmah-icon { width: 75px; height: 75px; background: rgba(16, 185, 129, 0.1); color: var(--emerald-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; flex-shrink: 0; }
 
-        /* AUDIT NOTE BOX */
-        .audit-box {
-            background: #FFFBEB;
-            border: 1px solid #FDE68A;
-            border-left: 4px solid var(--primary-gold);
-            border-radius: 12px;
-            padding: 18px 20px;
-            margin-top: 20px;
-        }
-        .audit-box h4 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: #92400E;
-            margin-bottom: 8px;
-        }
-        .audit-box ul { margin-left: 18px; font-size: 0.84rem; color: #78350F; display: flex; flex-direction: column; gap: 6px; }
+        /* SERVICES GRID */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .service-card { background: var(--white); padding: 50px 40px; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); border: 1px solid var(--border-color); transition: all 0.4s ease; display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--primary-gold); transform: scaleX(0); transform-origin: left; transition: 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .service-card:hover { transform: translateY(-15px); box-shadow: var(--shadow-hover); border-color: transparent; }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon-box { width: 80px; height: 80px; background: var(--bg-light); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: var(--emerald-main); margin-bottom: 30px; transition: 0.4s; }
+        .service-card:hover .service-icon-box { background: var(--emerald-main); color: var(--white); transform: scale(1.1) rotate(5deg); }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--emerald-dark); }
+        .service-card p { color: var(--text-soft); font-size: 1rem; margin-bottom: 30px; flex-grow: 1; }
+        .service-flyer-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+        .service-flyer-stack a { display: block; border-radius: 12px; overflow: hidden; transition: transform 0.3s ease; }
+        .service-flyer-stack a:hover { transform: scale(1.02); }
+        .service-flyer-stack img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .btn-maklumat { background: var(--emerald-dark); color: var(--primary-gold); border: 1px solid var(--primary-gold); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(2, 44, 34, 0.15); }
+        .btn-maklumat:hover { background: var(--emerald-main); color: var(--white); border-color: var(--emerald-main); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(4, 120, 87, 0.25); }
+        .btn-emergency { background: var(--danger-red); color: var(--white); text-decoration: none; padding: 14px 24px; border-radius: 10px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2); }
+        .btn-emergency:hover { background: #B91C1C; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(220, 38, 38, 0.3); }
 
-        /* RENOVATION STAGE CARDS */
-        .stage-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-        .stage-card {
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .stage-card.featured {
-            background: #ECFDF5;
-            border-color: var(--emerald-light);
-        }
-        .stage-badge {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 10px;
-            width: fit-content;
-        }
-        .b-done { background: #D1FAE5; color: #065F46; }
-        .b-prog { background: var(--primary-gold); color: var(--emerald-dark); }
-        .b-run { background: #E0F2FE; color: #075985; }
-        .stage-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
-        .stage-card p { font-size: 0.84rem; color: var(--text-soft); }
-        .prog-track {
-            width: 100%;
-            height: 9px;
-            background: #CBD5E1;
-            border-radius: 20px;
-            overflow: hidden;
-            margin-top: 12px;
-        }
-        .prog-fill {
-            width: 76.92%;
-            height: 100%;
-            background: linear-gradient(90deg, var(--emerald-main), var(--primary-gold));
-            border-radius: 20px;
-        }
+        /* RUNNING TEXT SPONSOR */
+        .sponsor-running-text { display: flex; align-items: center; background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; margin-top: 50px; box-shadow: var(--shadow-soft); overflow: hidden; cursor: pointer; transition: 0.3s; }
+        .sponsor-running-text:hover { box-shadow: var(--shadow-hover); border-color: var(--primary-gold); }
+        .srt-label { background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); color: var(--emerald-dark); font-weight: 700; padding: 8px 20px; border-radius: 8px; font-size: 0.9rem; white-space: nowrap; z-index: 2; display: flex; align-items: center; gap: 8px; }
+        .srt-scroll { flex-grow: 1; overflow: hidden; position: relative; margin-left: 15px; mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent); }
+        .srt-track { display: inline-flex; animation: srt-scroll 20s linear infinite; will-change: transform; }
+        .sponsor-running-text:hover .srt-track { animation-play-state: paused; }
+        .srt-item { padding: 0 25px; white-space: nowrap; font-weight: 600; font-size: 0.9rem; color: var(--emerald-dark); display: flex; align-items: center; gap: 8px; border-right: 2px solid var(--border-color); }
+        .srt-item i { color: var(--primary-gold); font-size: 1.1rem; }
+        @keyframes srt-scroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
 
-        /* LPJ 2026 PENDING BANNER */
-        .pending-2026-box {
-            text-align: center;
-            padding: 48px 24px;
-            background: linear-gradient(180deg, #F8FAFC 0%, #ECFDF5 100%);
-            border: 1px dashed var(--emerald-main);
-            border-radius: 18px;
-        }
-        .pending-icon {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            background: var(--emerald-dark);
-            color: var(--primary-gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            margin: 0 auto 18px;
-            border: 2px solid var(--primary-gold);
-        }
-        .pending-2026-box h3 { font-size: 1.55rem; margin-bottom: 10px; }
-        .pending-2026-box p { max-width: 640px; margin: 0 auto 22px; color: var(--text-soft); font-size: 0.92rem; }
-        .pending-actions {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        /* KEUANGAN MEWAH & MINIMALIS ELEGAN */
+        .keuangan-container { background: #FFFFFF; border-radius: 16px; padding: 15px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06); border: 1px solid rgba(212, 175, 55, 0.15); position: relative; display: flex; flex-direction: column; align-items: center; }
+        .keuangan-container::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--primary-gold), transparent); border-radius: 16px 16px 0 0; }
+        .keuangan-iframe { width: 100%; height: 750px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--white); }
+        .scroll-hint { font-size: 0.75rem; color: var(--emerald-main); background: rgba(16, 185, 129, 0.1); padding: 6px 15px; border-radius: 20px; margin-bottom: 10px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; animation: pulseHint 2s infinite ease-in-out; }
+        @keyframes pulseHint { 0% { opacity: 0.7; transform: translateY(0); } 50% { opacity: 1; transform: translateY(3px); } 100% { opacity: 0.7; transform: translateY(0); } }
 
-        /* SIGNATURE BLOCK */
-        .pengesahan-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            text-align: center;
-            margin-top: 28px;
-            padding-top: 22px;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.85rem;
-        }
-        .pengesahan-grid strong { display: block; margin-top: 38px; color: var(--emerald-dark); font-size: 0.92rem; }
+        /* RENOVASI & DONASI */
+        .renovasi-section { background: var(--white); }
+        .renovasi-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 50px; align-items: start; } 
+        
+        .renovasi-title { font-size: 1.6rem; margin-bottom: 25px; color: var(--emerald-dark); }
+        .desc-renovasi { color: var(--text-soft); text-align: justify; margin-bottom: 30px; font-size: 1.05rem; line-height: 1.7; }
+        
+        .gallery-renovasi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .gallery-renovasi img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: var(--shadow-soft); transition: transform 0.5s ease; }
+        .gallery-renovasi img:hover { transform: scale(1.05); z-index: 2; position: relative; box-shadow: var(--shadow-hover); }
+
+        .donasi-card { background: var(--emerald-dark); color: var(--white); border-radius: var(--radius-lg); padding: 38px 34px; position: relative; overflow: hidden; box-shadow: 0 25px 50px rgba(2, 44, 34, 0.25); display: flex; flex-direction: column; }
+        .donasi-card::after { content: ''; position: absolute; top: -50px; right: -50px; width: 250px; height: 250px; background: var(--emerald-main); border-radius: 50%; opacity: 0.2; pointer-events: none; }
+
+        /* REKAPITULASI KAS RENOVASI (LAPISAN 1) */
+        .rekap-kas-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 18px; padding: 22px; margin-bottom: 24px; position: relative; z-index: 2; }
+        .rekap-header-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); color: var(--emerald-dark); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 6px 16px; border-radius: 50px; margin-bottom: 18px; }
+        .kas-block { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .kas-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; color: var(--light-gold); margin-bottom: 4px; }
+        .kas-nominal-utama { font-size: 2.3rem; font-family: 'Marcellus', serif; color: var(--primary-gold); font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+        .kas-nominal-keluar { font-size: 1.65rem; font-family: 'Marcellus', serif; color: var(--white); font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+        .kas-rincian { font-size: 0.8rem; color: #CBD5E1; line-height: 1.55; }
+        .kas-saldo-banner { background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), rgba(16, 185, 129, 0.16)); border: 1px solid var(--primary-gold); border-radius: 12px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .kas-saldo-banner span { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--light-gold); }
+        .kas-saldo-banner strong { font-family: 'Marcellus', serif; font-size: 1.55rem; color: var(--primary-gold); font-weight: 700; }
+
+        /* PROGRES 5 TAHAPAN AWAL (LAPISAN 2) */
+        .progres-tahapan-box { position: relative; z-index: 2; margin-bottom: 24px; }
+        .tahapan-title-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .tahapan-title-bar h4 { color: var(--primary-gold); font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; display: flex; align-items: center; gap: 8px; }
+        .tahapan-title-bar span { font-size: 0.75rem; color: #CBD5E1; background: rgba(255,255,255,0.08); padding: 3px 10px; border-radius: 20px; }
+
+        .tahap-list { display: flex; flex-direction: column; gap: 10px; }
+        .tahap-item { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 12px; padding: 13px 15px; transition: 0.3s; }
+        .tahap-item.tahap-highlight { border-color: rgba(212, 175, 55, 0.45); background: rgba(212, 175, 55, 0.07); }
+        .tahap-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 5px; }
+        .tahap-name { font-size: 0.88rem; font-weight: 600; color: var(--white); line-height: 1.4; }
+        .badge-status { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.4px; flex-shrink: 0; }
+        .badge-selesai { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .badge-progres { background: var(--primary-gold); color: var(--emerald-dark); }
+        .badge-berjalan { background: rgba(251, 230, 162, 0.16); color: var(--light-gold); border: 1px solid rgba(251, 230, 162, 0.4); }
+        .tahap-desc { font-size: 0.8rem; color: #CBD5E1; line-height: 1.5; margin: 0; }
+        
+        .progress-container { width: 100%; height: 10px; background: rgba(255,255,255,0.12); border-radius: 20px; margin: 10px 0 4px; overflow: hidden; }
+        .progress-bar { width: 76.92%; height: 100%; background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold)); border-radius: 20px; position: relative; }
+        .progress-bar::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%); animation: shimmer 2s infinite; }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        
+        .tahap-note { margin-top: 12px; font-size: 0.78rem; color: var(--light-gold); text-align: center; background: rgba(255, 255, 255, 0.05); border: 1px dashed rgba(212, 175, 55, 0.35); border-radius: 8px; padding: 9px 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+        .btn-lpj-renov { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-gold); color: var(--emerald-dark); text-decoration: none; font-weight: 700; font-size: 0.76rem; padding: 6px 14px; border-radius: 50px; transition: 0.3s; }
+        .btn-lpj-renov:hover { background: var(--white); transform: translateY(-2px); }
+
+        /* QRIS & FOOTER KARTU (LAPISAN 3) */
+        .qris-box { background: var(--white); padding: 14px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 4px; color: var(--emerald-dark); position: relative; z-index: 2; }
+        .qris-box img { width: 100%; max-width: 480px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .donasi-card-footer { margin-top: 14px; text-align: center; font-size: 0.78rem; color: #CBD5E1; line-height: 1.5; position: relative; z-index: 2; }
+        .donasi-card-footer strong { color: var(--primary-gold); }
+
+        /* ARTIKEL CARD STYLES */
+        .article-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; align-items: stretch; margin-bottom: 40px; }
+        .article-card { background: var(--white); border-radius: 12px; box-shadow: var(--shadow-soft); transition: all 0.3s ease; border: 1px solid var(--border-color); border-top: 4px solid var(--primary-gold); padding: 25px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+        .article-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--light-gold); }
+        .article-content { flex-grow: 1; display: flex; flex-direction: column; margin-bottom: 20px; }
+        .article-tag { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 4px; width: fit-content; text-transform: uppercase; letter-spacing: 0.5px; }
+        .meta-info { font-size: 0.8rem; color: var(--text-soft); margin: 12px 0; display: flex; gap: 15px; flex-wrap: wrap; }
+        .meta-info span { display: flex; align-items: center; gap: 6px; }
+        .meta-info i { color: var(--primary-gold); }
+        .article-card h3 { font-size: 1.2rem; line-height: 1.4; margin: 12px 0 8px; color: var(--emerald-dark); font-weight: 600; }
+        .article-card p { font-size: 0.88rem; color: var(--text-soft); line-height: 1.6; text-align: justify; margin: 0; }
+        .btn-read-more { display: inline-flex; align-items: center; gap: 8px; background: var(--emerald-dark); color: var(--white); text-decoration: none; padding: 10px 18px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; transition: 0.3s; margin-top: auto; align-self: flex-start; }
+        .btn-read-more:hover { background: var(--emerald-main); }
+        .btn-lihat-semua { display: block; width: fit-content; margin: 0 auto; padding: 12px 30px; border: 2px solid var(--emerald-main); color: var(--emerald-main); border-radius: 50px; font-weight: 600; text-decoration: none; transition: 0.3s; }
+        .btn-lihat-semua:hover { background: var(--emerald-main); color: var(--white); box-shadow: 0 10px 20px rgba(4, 120, 87, 0.2); }
+
+        /* GALLERY DOKUMENTASI */
+        .gallery-grid-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .gallery-main-item { height: 260px; border-radius: var(--radius-md); overflow: hidden; position: relative; box-shadow: var(--shadow-soft); cursor: pointer; }
+        .gallery-main-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .gallery-main-item:hover img { transform: scale(1.15); }
+        .gallery-caption { position: absolute; inset: 0; background: linear-gradient(to top, rgba(2, 44, 34, 0.9) 0%, transparent 70%); display: flex; align-items: flex-end; padding: 25px; opacity: 0; transition: 0.4s; }
+        .gallery-main-item:hover .gallery-caption { opacity: 1; }
+        .gallery-caption span { color: var(--white); font-weight: 600; font-size: 1.2rem; transform: translateY(15px); transition: 0.4s; }
+        .gallery-main-item:hover .gallery-caption span { transform: translateY(0); }
 
         /* FOOTER */
-        footer {
-            background: var(--emerald-dark);
-            color: #94A3B8;
-            text-align: center;
-            padding: 36px 20px;
-            margin-top: 50px;
-            border-top: 3px solid var(--primary-gold);
-            font-size: 0.85rem;
-        }
-        footer strong { color: var(--primary-gold); }
+        footer { background: #022C22; color: #94A3B8; padding: 100px 0 30px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 60px; margin-bottom: 70px; }
+        .footer-col h4 { color: var(--white); font-size: 1.3rem; margin-bottom: 30px; }
+        .footer-fasad { width: 100%; border-radius: 16px; border: 2px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+        .contact-list { list-style: none; }
+        .contact-list li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 18px; }
+        .contact-list i { color: var(--primary-gold); font-size: 1.3rem; margin-top: 4px; transition: 0.3s; }
+        .contact-list a { color: inherit; text-decoration: none; transition: 0.3s; }
+        .contact-list a:hover { color: var(--emerald-main); }
+        .contact-list li:hover i { color: var(--emerald-main); }
+        
+        .footer-bottom { text-align: center; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .btn-dev { display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; border: 1px solid var(--primary-gold); border-radius: 50px; color: var(--primary-gold); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; margin-bottom: 30px; }
+        .btn-dev:hover { background: var(--primary-gold); color: var(--emerald-dark); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
 
-        @media (max-width: 860px) {
-            .tab-bar { grid-template-columns: repeat(2, 1fr); }
-            .two-col-grid { grid-template-columns: 1fr; }
+        /* MEDIA QUERY UNTUK TABLET & HP (< 1150px) */
+        @media (max-width: 1150px) {
+            header { padding: 0 20px; height: 85px; backdrop-filter: none; -webkit-backdrop-filter: none; background: #022C22; }
+            .header-nav { display: none; position: absolute; top: 85px; left: 0; width: 100%; background: var(--emerald-dark); padding: 20px; border-bottom: 2px solid var(--primary-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+            .header-nav.active { display: block; animation: slideDown 0.3s ease-out; }
+            @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+            
+            .header-nav ul { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .header-nav a { display: block; width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .mobile-toggle { display: block; }
+
+            /* Nonaktifkan parallax fixed di HP/Tablet agar scroll lancar */
+            .hero { background-attachment: scroll; }
         }
-        @media (max-width: 600px) {
-            header { padding: 0 16px; height: 76px; }
-            .nama-masjid { font-size: 1.05rem; }
-            .alamat-masjid { display: none; }
-            .lpj-hero { padding: 42px 0 60px; }
-            .lpj-hero h1 { font-size: 1.7rem; }
-            .report-card { padding: 20px 16px; }
-            .pengesahan-grid { grid-template-columns: 1fr; gap: 20px; }
-            .pengesahan-grid strong { margin-top: 24px; }
+
+        @media (max-width: 992px) {
+            .renovasi-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3rem; }
+            section { padding: 80px 0; }
+        }
+        
+        @media (max-width: 768px) {
+            header { height: 80px; padding: 0 20px; }
+            .header-logo-group img { width: 45px; height: 45px; }
+            .nama-masjid { font-size: 1.1rem; }
+            .alamat-masjid { font-size: 0.6rem; line-height: 1.4; white-space: normal; }
+            .id-masjid { font-size: 0.65rem; margin-top: 2px; }
+            
+            .hero { height: auto; min-height: 550px; padding-top: 120px; padding-bottom: 140px; }
+            .hero-title { font-size: 2.4rem; }
+            .hero-buttons { flex-direction: column; gap: 12px; width: 100%; padding: 0 10px; }
+            .btn-primary, .btn-secondary { width: 100%; text-align: center; padding: 14px 20px; }
+            
+            .premium-ticker-container { flex-direction: column; border-radius: 20px; padding: 12px; margin-top: 30px; gap: 10px; background: rgba(2, 44, 34, 0.85); }
+            .premium-ticker-label { width: 100%; justify-content: center; }
+            .premium-ticker-scroll { width: 100%; margin: 0; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
+            .premium-ticker-arrow { display: none; }
+            .p-ticker-item { font-size: 0.85rem; padding: 0 15px; }
+
+            .hikmah-card { flex-direction: column; text-align: center; padding: 30px 20px; }
+            
+            /* Penyesuaian Jadwal Sholat di Mobile */
+            .sholat-header-wrapper { flex-direction: column; text-align: center; gap: 10px; }
+            .sholat-header-wrapper > div { text-align: center !important; }
+            .clock-display { padding: 5px 12px; }
+            #jam-digital { font-size: 1.1rem !important; }
+            .sholat-cards { gap: 6px; justify-content: center; }
+            .sholat-card { padding: 8px 4px; min-width: 58px; border-radius: 8px; }
+            .s-name { font-size: 0.55rem; letter-spacing: 0px; margin-bottom: 2px; }
+            .s-time { font-size: 1rem; }
+            
+            .jumat-info-card { padding: 15px; margin: 20px 10px 0; }
+            .jumat-info-card h4 { font-size: 0.65rem; letter-spacing: 1px; }
+            .jumat-details strong { font-size: 1.1rem; padding: 6px 12px; }
+            .sejadah-icon-bg { font-size: 18rem; }
+            
+            .service-card { padding: 25px 20px; }
+            .service-icon-box { width: 60px; height: 60px; font-size: 1.8rem; margin-bottom: 15px; }
+            .service-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+            .service-card p { font-size: 0.9rem; margin-bottom: 15px; }
+
+            .sponsor-running-text { flex-direction: column; gap: 10px; border-radius: 16px; padding: 15px; margin-top: 35px; }
+            .srt-label { width: 100%; justify-content: center; }
+            .srt-scroll { width: 100%; margin-left: 0; mask-image: none; -webkit-mask-image: none;}
+
+            .renovasi-grid { gap: 30px; }
+            .renovasi-title { font-size: 1.3rem; margin-bottom: 15px; }
+            .desc-renovasi { font-size: 0.85rem; margin-bottom: 20px; }
+            
+            .gallery-renovasi { gap: 10px; }
+            .gallery-renovasi img { height: 140px; border-radius: 12px; }
+
+            .donasi-card { padding: 24px 18px; } 
+            .rekap-kas-box { padding: 16px 14px; }
+            .rekap-header-badge { font-size: 0.7rem; padding: 5px 12px; }
+            .kas-nominal-utama { font-size: 1.85rem; }
+            .kas-nominal-keluar { font-size: 1.4rem; }
+            .kas-rincian { font-size: 0.75rem; }
+            .kas-saldo-banner strong { font-size: 1.35rem; }
+            .tahap-top { flex-direction: column; gap: 4px; }
+            .tahap-name { font-size: 0.84rem; }
+            .tahap-desc { font-size: 0.76rem; }
+
+            .keuangan-container { padding: 10px; border-radius: 12px; }
+            .keuangan-iframe { height: 500px; border-radius: 8px; }
+        }
+        
+        @media (max-width: 359px) {
+            #audio-floating-box select { font-size: 0.75rem !important; max-width: 70px; }
+        }
+        
+        @keyframes invitePulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+            100% { transform: scale(1.0); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .btn-animasi-ajakan { animation: invitePulse 2s infinite ease-in-out; }
+
+        /* FLOATING PINBALL BUTTON: YUK BERINFAQ */
+        #pinball-infaq {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 92px;
+            height: 124px;
+            z-index: 9998;
+            border-radius: 16px;
+            border: 2px solid var(--primary-gold);
+            background: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(2, 44, 34, 0.32);
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+            will-change: transform;
+            transition: box-shadow 0.3s ease;
+        }
+
+        #pinball-infaq:hover {
+            box-shadow: 0 16px 36px rgba(212, 175, 55, 0.65);
+        }
+
+        #pinball-infaq a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        #pinball-infaq img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            pointer-events: none;
+        }
+
+        #close-pinball-infaq {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(2, 44, 34, 0.8);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        #close-pinball-infaq:hover {
+            background: var(--danger-red);
+        }
+
+        @media (min-width: 768px) {
+            #pinball-infaq {
+                width: 130px;
+                height: 176px;
+                border-radius: 18px;
+            }
+            #close-pinball-infaq {
+                top: 5px;
+                right: 5px;
+                width: 22px;
+                height: 22px;
+                font-size: 13px;
+            }
         }
     </style>
 </head>
 <body>
-
+    
+    <!-- HEADER -->
     <header>
         <div class="header-logo-group">
-            <img src="Logo-dkm.jpg" alt="Logo Masjid Jami' Al-Ikhlash">
-            <div>
+            <img src="Logo-dkm.jpg" alt="Logo Masjid">
+            <div class="header-text">
                 <div class="nama-masjid">AL IKHLASH</div>
-                <div class="alamat-masjid">Kp. Ciborerang RT 001 RW 019, Sangkanhurip, Katapang, Kab. Bandung</div>
+                <div class="alamat-masjid">KP. Ciborerang, Sangkanhurip, Katapang, Bdg</div>
+                <div class="id-masjid">ID KEMENAG : 01.4.13.04.07.000044</div>
             </div>
         </div>
-        <a href="index.html" class="btn-back-home">
-            <i class="fa-solid fa-arrow-left"></i> Beranda Utama
-        </a>
+
+        <nav class="header-nav" id="mobile-menu">
+            <ul>
+                <li><a href="index.html" onclick="toggleMenu()">Beranda</a></li>
+                <li><a href="lpj.html" onclick="toggleMenu()">LPJ DKM</a></li>
+                <li><a href="artikel.html" onclick="toggleMenu()">Artikel</a></li>
+                <li><a href="belajar-quran.html" onclick="toggleMenu()">Qur'an</a></li>
+                <li><a href="#update-renovasi" onclick="toggleMenu()">Update Renovasi</a></li>
+                <li><a href="#developer-portfolio" onclick="toggleMenu()">Portfolio</a></li>
+                
+                <!-- Menu Tautan PDF Artikel -->
+                <li><a href="Artikel_Khusus_Ketua_Dkm.pdf" target="_blank" onclick="toggleMenu()">Artikel Khusus</a></li>
+                
+                <li><a href="donasi.html" style="color: var(--primary-gold); font-weight: bold;">Yuk Berinfaq</a></li>
+            </ul>
+        </nav>
+
+        <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Buka Menu"><i class="fa-solid fa-bars"></i></button>
     </header>
 
-    <section class="lpj-hero">
-        <div class="container">
-            <div class="periode-pill">
-                <i class="fa-solid fa-scale-balanced"></i> Masa Bakti Kepengurusan 2024 – Januari 2027
+    <!-- RUNNING TEXT HEADER -->
+    <div class="marquee-header-box">
+        <div class="marquee-text-middle">
+            📢 JADWAL PENGAJIAN RUMASA (RUTIN MALAM SELASA) SETIAP SENIN MALAM BA'DA ISYA - Jadwal Rapat RUTIN DKM setiap tanggal 9 per tiga bulan &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📢 NGAWAYUH (NGAJI WAYAH SUBUH) SETIAP AHAD PAGI &nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp; 📢 DAN MAJELIS TAKLIM IBU-IBU SETIAP HARI JUM'AT BA'DA SHOLAT JUM'AT
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+    </script>
+
+    <!-- JADWAL SHOLAT -->
+    <section class="sholat-section">
+        <div class="sejadah-watermark"></div>
+        <i class="fa-solid fa-rug sejadah-icon-bg"></i>
+        
+        <div class="max-width-container" style="position: relative; z-index: 2;">
+            <div class="sholat-header-wrapper" data-aos="fade-down">
+                <div style="text-align: left;">
+                    <h2 class="sholat-title"><i class="fa-solid fa-rug" style="color: var(--primary-gold); font-size: 1.1rem; margin-right: 10px; transform: rotate(-5deg);"></i> Jadwal Sholat</h2>
+                    <p style="color: var(--primary-gold); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;">Wilayah Katapang & Sekitarnya</p>
+                </div>
+                
+                <div class="clock-display">
+                    <div style="font-size: 0.7rem; color: rgba(255,255,255,0.7); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1px;">Waktu Saat Ini</div>
+                    <div id="jam-digital" style="font-size: 1.4rem; font-weight: 700; letter-spacing: 2px; line-height: 1.1;">00:00:00</div>
+                    <div id="status-api" style="font-size: 0.65rem; color: rgba(255,255,255,0.6); margin-top: 3px;">Menghubungkan...</div>
+                </div>
+
+                <div style="text-align: right;">
+                    <div style="font-size: 0.7rem; color: rgba(255,255,255,0.7); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1px;">Waktu Menuju</div>
+                    <div class="adzan-countdown" id="countdown-adzan">Menghitung...</div>
+                </div>
             </div>
-            <h1>Laporan Pertanggungjawaban <span>(LPJ) DKM</span></h1>
-            <p>
-                Ikhtiar keterbukaan informasi dan akuntabilitas pengelolaan keuangan serta pembangunan fisik Masjid Jami' Al-Ikhlash bagi seluruh jamaah dan warga Kampung Ciborerang.
-            </p>
+            
+            <div class="sholat-cards" id="prayer-times-box" data-aos="fade-up" data-aos-delay="150">
+                <div class="sholat-card" id="card-subuh"><div class="s-name">Subuh</div><div class="s-time" id="subuh">-:-</div></div>
+                <div class="sholat-card" id="card-dzuhur"><div class="s-name">Dzuhur</div><div class="s-time" id="dzuhur">-:-</div></div>
+                <div class="sholat-card" id="card-ashar"><div class="s-name">Ashar</div><div class="s-time" id="ashar">-:-</div></div>
+                <div class="sholat-card" id="card-maghrib"><div class="s-name">Maghrib</div><div class="s-time" id="maghrib">-:-</div></div>
+                <div class="sholat-card" id="card-isya"><div class="s-name">Isya</div><div class="s-time" id="isya">-:-</div></div>
+            </div>
+
+            <!-- JADWAL IMAM & KHATIB -->
+            <div class="jumat-info-card" data-aos="fade-up" data-aos-delay="250">
+                <i class="fa-solid fa-book-quran jumat-watermark"></i>
+                <h4 id="jumat-minggu-ke">JADWAL IMAM & KHATIB (MINGGU KE-X)</h4>
+                <div class="jumat-details">
+                    <strong id="petugas-khatib">Memuat...</strong>
+                </div>
+            </div>
         </div>
     </section>
 
-    <main class="container">
-        <!-- NAVIGASI TAB -->
-        <div class="tab-wrapper">
-            <div class="tab-bar" role="tablist">
-                <button class="tab-btn active" onclick="openLpjTab('tab-2024', this)">
-                    <span class="t-main">LPJ Keuangan 2024</span>
-                    <span class="t-sub">Feb – Des 2024 (Selesai)</span>
-                </button>
-                <button class="tab-btn" onclick="openLpjTab('tab-2025', this)">
-                    <span class="t-main">LPJ Keuangan 2025</span>
-                    <span class="t-sub">Jan – Des 2025 (Selesai)</span>
-                </button>
-                <button class="tab-btn" onclick="openLpjTab('tab-2026', this)">
-                    <span class="t-main">LPJ Keuangan 2026</span>
-                    <span class="t-sub">Segera Menyusul</span>
-                </button>
-                <button class="tab-btn" onclick="openLpjTab('tab-renovasi', this)">
-                    <span class="t-main">Progres Renovasi</span>
-                    <span class="t-sub">5 Tahapan Awal (s/d Des 2026)</span>
-                </button>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-aos="zoom-in-up">Pusat Ibadah Modern <br><span>Ramah Jama'ah</span></h1>
+            <p class="hero-desc" data-aos="fade-up" data-aos-delay="150">
+                Mewujudkan transparansi informasi publik masjid berbasis digital secara amanah dan terintegrasi untuk kemaslahatan bersama.
+            </p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+                <a href="donasi.html" class="btn-primary btn-animasi-ajakan" style="background: var(--emerald-main); color: var(--white); border: 2px solid var(--emerald-main);">Yuk Berinfaq 🤲</a>
+                <a href="#kas-renovasi" class="btn-primary">Dukung Renovasi</a>
+                <a href="lpj.html" class="btn-secondary">Laporan LPJ DKM</a>
+            </div>
+
+            <!-- TICKER SPONSORSHIP PREMIUM -->
+            <div class="premium-ticker-container" onclick="window.location.href='bazar.html'" data-aos="zoom-in-up" data-aos-delay="450" title="Buka Bazaar Jamaah">
+                <div class="premium-ticker-label">
+                    <i class="fa-solid fa-store"></i> Bazaar Jamaah
+                    <span class="badge-klik">BUKA <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.6rem;"></i></span>
+                </div>
+                <div class="premium-ticker-scroll">
+                    <div class="premium-ticker-track">
+                        <div class="p-ticker-item"><i class="fa-solid fa-kaaba" style="color: var(--primary-gold);"></i> Bashirah Umrah Tour & Travel</div>
+                        <div class="p-ticker-item"><i class="fa-solid fa-utensils" style="color: var(--primary-gold);"></i> Katering Barokah Teh Neng</div>
+                        <div class="p-ticker-item"><i class="fa-solid fa-ring" style="color: var(--primary-gold);"></i> Walimah Syar'i Organizer</div>
+                        <div class="p-ticker-item"><i class="fa-solid fa-shirt" style="color: var(--primary-gold);"></i> Toko Busana Muslim Gampil</div>
+                        
+                        <div class="p-ticker-item"><i class="fa-solid fa-kaaba" style="color: var(--primary-gold);"></i> Bashirah Umrah Tour & Travel</div>
+                        <div class="p-ticker-item"><i class="fa-solid fa-utensils" style="color: var(--primary-gold);"></i> Katering Barokah Teh Neng</div>
+                        <div class="p-ticker-item"><i class="fa-solid fa-ring" style="color: var(--primary-gold);"></i> Walimah Syar'i Organizer</div>
+                        <div class="p-ticker-item"><i class="fa-solid fa-shirt" style="color: var(--primary-gold);"></i> Toko Busana Muslim Gampil</div>
+                    </div>
+                </div>
+                <div class="premium-ticker-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
             </div>
         </div>
+    </section>
 
-        <!-- ========================================================= -->
-        <!-- TAB 1: LPJ KEUANGAN 2024                                  -->
-        <!-- ========================================================= -->
-        <div id="tab-2024" class="tab-panel active">
-            <div class="report-card">
-                <div class="report-top-bar">
-                    <div>
-                        <h2>Laporan Keuangan &amp; Evaluasi Program 2024</h2>
-                        <p>Rekapitulasi Arus Kas, Pemasukan Non-Rutin &amp; Belanja Pengembangan (Februari – Desember 2024)</p>
-                    </div>
-                    <a href="Laporan Keuangan & Evaluasi Strategis DKM 2024.pdf" target="_blank" class="btn-download-pdf">
-                        <i class="fa-solid fa-file-pdf"></i> Unduh PDF LPJ 2024
+    <!-- MUTIARA HIKMAH -->
+    <div class="hikmah-wrapper max-width-container" data-aos="fade-up" data-aos-offset="-50">
+        <div class="hikmah-card">
+            <div class="hikmah-icon"><i class="fa-solid fa-book-quran"></i></div>
+            <div>
+                <span id="rohani-kategori" style="color: var(--emerald-main); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 10px;">Mutiara Hikmah</span>
+                <p id="rohani-teks" style="font-size: 1.2rem; color: var(--emerald-dark); font-style: italic; font-weight: 500; margin-bottom: 10px; line-height: 1.7;">"Memuat mutiara hikmah..."</p>
+                <span id="rohani-sumber" style="font-size: 0.95rem; color: var(--text-soft); font-weight: 500;">-</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRAM PELAYANAN -->
+    <section class="max-width-container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle">Khidmah Kami</span>
+            <h2 class="section-title">Program Pelayanan Utama</h2>
+            <p class="section-desc">Inisiatif pengembangan program unggulan yang didedikasikan untuk meningkatkan kesejahteraan dan kemaslahatan jamaah Masjid Jami' Al-Ikhlash.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon-box"><i class="fa-solid fa-hands-holding-heart"></i></div>
+                <h3>Unit Sosial Kematian</h3>
+                <p style="margin-bottom: 20px;">Pengurusan jenazah, serta koordinasi iuran dana sosial kematian untuk santunan keluarga duka secara cepat dan terorganisir.</p>
+                <div class="service-flyer-stack" style="margin-top: auto;">
+                    <a href="maklumat-soskem.pdf" target="_blank" title="Buka Dokumen PDF Maklumat Resmi DKM">
+                        <img src="flyermaklumat.jpg" alt="Maklumat Resmi Ketua DKM - Tata Kelola Iuran SOSKEM" loading="lazy" decoding="async">
+                    </a>
+                    <a href="alursoskem.png" target="_blank" title="Klik untuk memperbesar alur Iuran SOSKEM">
+                        <img src="alursoskem.png" alt="Alur Sederhana & Akurat Iuran Sosial Kematian (SOSKEM)" loading="lazy" decoding="async">
                     </a>
                 </div>
-
-                <div class="kpi-grid">
-                    <div class="kpi-box">
-                        <div class="kpi-label">Saldo Awal (Feb 2024)</div>
-                        <div class="kpi-value">Rp 2.930.000</div>
-                        <div class="kpi-note">Serah terima kencleng &amp; rekening</div>
-                    </div>
-                    <div class="kpi-box">
-                        <div class="kpi-label">Total Penerimaan (11 Bln)</div>
-                        <div class="kpi-value">Rp 59.575.000</div>
-                        <div class="kpi-note">Rutin 60,2% • Strategis 39,8%</div>
-                    </div>
-                    <div class="kpi-box">
-                        <div class="kpi-label">Total Pengeluaran (11 Bln)</div>
-                        <div class="kpi-value">Rp 56.405.500</div>
-                        <div class="kpi-note">Operasional 38,2% • Strategis 61,8%</div>
-                    </div>
-                    <div class="kpi-box highlight">
-                        <div class="kpi-label">Saldo Akhir (31 Des 2024)</div>
-                        <div class="kpi-value">Rp 6.099.000</div>
-                        <div class="kpi-note">Surplus kas berjalan +Rp 3.169.500</div>
-                    </div>
-                </div>
-
-                <h3 class="sub-heading">Mutasi Arus Kas Bulanan (Februari – Desember 2024)</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Bulan (2024)</th>
-                                <th class="num">Saldo Awal</th>
-                                <th class="num">Penerimaan</th>
-                                <th class="num">Jumlah Kas</th>
-                                <th class="num">Pengeluaran</th>
-                                <th class="num">Surplus/(Defisit)</th>
-                                <th class="num">Saldo Akhir</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Februari</td><td class="num">2.930.000</td><td class="num">5.580.000</td><td class="num">8.510.000</td><td class="num">7.002.500</td><td class="num defisit">(1.422.500)</td><td class="num">1.507.500</td></tr>
-                            <tr><td>Maret</td><td class="num">1.507.000</td><td class="num">7.116.000</td><td class="num">8.623.000</td><td class="num">4.025.000</td><td class="num surplus">+3.091.000</td><td class="num">4.598.000</td></tr>
-                            <tr><td>April</td><td class="num">4.598.000</td><td class="num">11.930.000</td><td class="num">16.528.000</td><td class="num">16.161.000</td><td class="num defisit">(4.231.000)</td><td class="num">367.000</td></tr>
-                            <tr><td>Mei</td><td class="num">367.000</td><td class="num">8.105.000</td><td class="num">8.472.000</td><td class="num">6.580.000</td><td class="num surplus">+1.525.000</td><td class="num">1.892.000</td></tr>
-                            <tr><td>Juni</td><td class="num">1.892.000</td><td class="num">6.870.000</td><td class="num">8.762.000</td><td class="num">5.324.000</td><td class="num surplus">+1.546.000</td><td class="num">3.438.000</td></tr>
-                            <tr><td>Juli</td><td class="num">3.438.000</td><td class="num">2.480.000</td><td class="num">5.918.000</td><td class="num">2.584.000</td><td class="num defisit">(104.000)</td><td class="num">3.334.000</td></tr>
-                            <tr><td>Agustus</td><td class="num">3.334.000</td><td class="num">3.845.000</td><td class="num">7.179.000</td><td class="num">2.100.000</td><td class="num surplus">+1.745.000</td><td class="num">5.079.000</td></tr>
-                            <tr><td>September</td><td class="num">5.079.000</td><td class="num">3.435.000</td><td class="num">8.514.000</td><td class="num">3.450.000</td><td class="num defisit">(15.000)</td><td class="num">5.064.000</td></tr>
-                            <tr><td>Oktober</td><td class="num">5.064.000</td><td class="num">2.650.000</td><td class="num">7.714.000</td><td class="num">1.500.000</td><td class="num surplus">+1.150.000</td><td class="num">6.214.000</td></tr>
-                            <tr><td>November</td><td class="num">6.214.000</td><td class="num">5.014.000</td><td class="num">11.228.000</td><td class="num">5.579.000</td><td class="num defisit">(565.000)</td><td class="num">5.649.000</td></tr>
-                            <tr><td>Desember</td><td class="num">5.649.000</td><td class="num">2.550.000</td><td class="num">8.199.000</td><td class="num">2.100.000</td><td class="num surplus">+450.000</td><td class="num">6.099.000</td></tr>
-                            <tr class="row-total">
-                                <td>TOTAL 2024</td>
-                                <td class="num">2.930.000</td>
-                                <td class="num">59.575.000</td>
-                                <td class="num">62.505.000</td>
-                                <td class="num">56.405.500</td>
-                                <td class="num surplus">+3.169.500</td>
-                                <td class="num">6.099.000</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="two-col-grid">
-                    <div class="detail-panel">
-                        <h4><i class="fa-solid fa-hand-holding-dollar" style="color: var(--emerald-main);"></i> Pemasukan Strategis (Rp 23.734.000)</h4>
-                        <ul class="detail-list">
-                            <li>
-                                <div class="detail-list-top"><span>A. Donasi Perorangan &amp; Usaha Lokal</span><span>Rp 12.440.000</span></div>
-                                <p>26 kali transaksi anonim (8 transaksi ≥ Rp 1 jt senilai Rp 7 jt; 7 transaksi madya Rp 3 jt; 11 transaksi pendukung Rp 2,44 jt).</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>B. Penghimpunan Momentum PHBI</span><span>Rp 6.630.000</span></div>
-                                <p>Kencleng Shalat Idul Fitri 1445 H (Rp 4.850.000) &amp; Idul Adha 1445 H (Rp 1.780.000).</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>C. Infaq Kolektif Majelis &amp; Sisa Kas</span><span>Rp 4.664.000</span></div>
-                                <p>Infaq Ngawayuh &amp; Maulid Nabi (Rp 2.350.000), Ngawayuh Sept–Okt (Rp 2.100.000), pengembalian sisa anggaran (Rp 214.000).</p>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="detail-panel">
-                        <h4><i class="fa-solid fa-hammer" style="color: var(--emerald-main);"></i> Pengeluaran Strategis (Rp 34.883.500)</h4>
-                        <ul class="detail-list">
-                            <li>
-                                <div class="detail-list-top"><span>1. Pembangunan &amp; Renovasi Fisik</span><span>Rp 11.836.500</span></div>
-                                <p>Kanopi masjid (Rp 5,3 jt), keramik &amp; granit (Rp 3,46 jt), upah &amp; material (Rp 2,04 jt), pengecatan &amp; perbaikan pintu.</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>2. Pengadaan Aset &amp; Sarana Ibadah</span><span>Rp 9.755.000</span></div>
-                                <p>Gordyn hijab &amp; meja (Rp 3 jt), jam digital &amp; running text (Rp 2,2 jt), bangku depan, sofa duduk, kitab hadist &amp; perlengkapan.</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>3. Event PHBI &amp; Pengajian Akbar</span><span>Rp 8.825.000</span></div>
-                                <p>Rangkaian Ramadhan, Idul Fitri &amp; Halal Bihalal (Rp 4,18 jt), pengajian bulanan (Rp 2,6 jt), Maulid Nabi &amp; Idul Adha.</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>4. Audio, Listrik, Sanitasi &amp; Sosial</span><span>Rp 4.467.000</span></div>
-                                <p>Tiang Toa, instalasi listrik, sedot WC &amp; WiFi (Rp 2.567.000) serta THR merbot &amp; santunan sosial (Rp 1.900.000).</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="audit-box">
-                    <h4><i class="fa-solid fa-clipboard-check"></i> Catatan Evaluasi &amp; Rekomendasi Audit 2024</h4>
-                    <ul>
-                        <li>Menjaga kontinuitas donatur tetap pembangunan sepanjang semester II agar tidak terpusat di awal tahun.</li>
-                        <li>Menetapkan cadangan kas minimum (<em>buffer</em>) Rp 2.500.000 saat proyek fisik berjalan agar likuiditas rutin tetap aman.</li>
-                        <li>Memisahkan buku kas ke dalam pos baku (Operasional Rutin, Pembangunan &amp; Inventaris, serta Sosial &amp; PHBI).</li>
-                    </ul>
-                </div>
-
-                <div class="pengesahan-grid">
-                    <div>Ketua DKM Al-Ikhlash<strong>Indra Aulia, A.Md.</strong></div>
-                    <div>Sekretaris DKM<strong>Ade Harya Rukmana</strong></div>
-                    <div>Bendahara DKM<strong>Firman Risbaya</strong></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ========================================================= -->
-        <!-- TAB 2: LPJ KEUANGAN 2025                                  -->
-        <!-- ========================================================= -->
-        <div id="tab-2025" class="tab-panel">
-            <div class="report-card">
-                <div class="report-top-bar">
-                    <div>
-                        <h2>Laporan Keuangan &amp; Evaluasi Program 2025</h2>
-                        <p>Rekapitulasi Arus Kas, Pemasukan Non-Rutin &amp; Belanja Pengembangan (Januari – Desember 2025)</p>
-                    </div>
-                    <a href="Laporan Keuangan & Evaluasi Strategis DKM Masjid 2025.pdf" target="_blank" class="btn-download-pdf">
-                        <i class="fa-solid fa-file-pdf"></i> Unduh PDF LPJ 2025
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="maklumat-soskem.pdf" class="btn-maklumat" target="_blank">
+                        <i class="fa-solid fa-file-pdf"></i> MAKLUMAT RESMI DKM
+                    </a>
+                    <a href="https://wa.me/6289530104144" class="btn-emergency" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-phone-flip"></i> LAYANAN DUKA
                     </a>
                 </div>
-
-                <div class="kpi-grid">
-                    <div class="kpi-box">
-                        <div class="kpi-label">Saldo Awal (Jan 2025)</div>
-                        <div class="kpi-value">Rp 6.400.000</div>
-                        <div class="kpi-note">Posisi saldo per transaksi 27 Des 2024</div>
-                    </div>
-                    <div class="kpi-box">
-                        <div class="kpi-label">Total Penerimaan (12 Bln)</div>
-                        <div class="kpi-value">Rp 46.940.000</div>
-                        <div class="kpi-note">Rutin 74,0% • Strategis 26,0%</div>
-                    </div>
-                    <div class="kpi-box">
-                        <div class="kpi-label">Total Pengeluaran (12 Bln)</div>
-                        <div class="kpi-value">Rp 52.609.000</div>
-                        <div class="kpi-note">Operasional 59,5% • Strategis 40,5%</div>
-                    </div>
-                    <div class="kpi-box highlight">
-                        <div class="kpi-label">Saldo Akhir (31 Des 2025)</div>
-                        <div class="kpi-value">Rp 61.000</div>
-                        <div class="kpi-note">Terserap renovasi &amp; acara Rajaban</div>
-                    </div>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Idarah Digital</h3>
+                <p style="margin-bottom: 20px;">Sistem informasi masjid modern, transparansi data iuran, dan pemantauan keuangan umat secara terbuka.</p>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: auto;">
+                    <img src="1000021663_2.png" alt="Optimalisasi Digital" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <img src="1000021664_2.png" alt="Aplikasi Masjid" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
                 </div>
+            </div>
 
-                <h3 class="sub-heading">Mutasi Arus Kas Bulanan (Januari – Desember 2025)</h3>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Bulan (2025)</th>
-                                <th class="num">Saldo Awal</th>
-                                <th class="num">Penerimaan</th>
-                                <th class="num">Jumlah Kas</th>
-                                <th class="num">Pengeluaran</th>
-                                <th class="num">Surplus/(Defisit)</th>
-                                <th class="num">Saldo Akhir</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Januari</td><td class="num">6.400.000</td><td class="num">3.470.000</td><td class="num">9.870.000</td><td class="num">6.505.000</td><td class="num defisit">(3.035.000)</td><td class="num">3.365.000</td></tr>
-                            <tr><td>Februari</td><td class="num">3.365.000</td><td class="num">5.420.000</td><td class="num">8.785.000</td><td class="num">3.900.000</td><td class="num surplus">+1.520.000</td><td class="num">4.885.000*</td></tr>
-                            <tr><td>Maret</td><td class="num">4.215.000*</td><td class="num">8.910.000</td><td class="num">13.125.000</td><td class="num">4.720.000</td><td class="num surplus">+4.190.000</td><td class="num">8.405.000</td></tr>
-                            <tr><td>April</td><td class="num">8.405.000</td><td class="num">5.050.000</td><td class="num">13.455.000</td><td class="num">10.154.000</td><td class="num defisit">(5.104.000)</td><td class="num">3.301.000</td></tr>
-                            <tr><td>Mei</td><td class="num">3.301.000</td><td class="num">3.500.000</td><td class="num">6.801.000</td><td class="num">3.200.000</td><td class="num surplus">+300.000</td><td class="num">3.601.000</td></tr>
-                            <tr><td>Juni</td><td class="num">3.601.000</td><td class="num">5.090.000</td><td class="num">8.691.000</td><td class="num">5.594.000</td><td class="num defisit">(504.000)</td><td class="num">3.097.000</td></tr>
-                            <tr><td>Juli</td><td class="num">3.097.000</td><td class="num">2.650.000</td><td class="num">5.747.000</td><td class="num">2.551.000</td><td class="num surplus">+99.000</td><td class="num">3.196.000</td></tr>
-                            <tr><td>Agustus</td><td class="num">3.196.000</td><td class="num">3.650.000</td><td class="num">6.846.000</td><td class="num">4.435.000</td><td class="num defisit">(785.000)</td><td class="num">2.411.000</td></tr>
-                            <tr><td>September</td><td class="num">2.411.000</td><td class="num">2.720.000</td><td class="num">5.131.000</td><td class="num">2.400.000</td><td class="num surplus">+320.000</td><td class="num">2.731.000</td></tr>
-                            <tr><td>Oktober</td><td class="num">2.731.000</td><td class="num">3.100.000</td><td class="num">5.831.000</td><td class="num">3.550.000</td><td class="num defisit">(450.000)</td><td class="num">2.281.000</td></tr>
-                            <tr><td>November</td><td class="num">2.281.000</td><td class="num">2.600.000</td><td class="num">4.881.000</td><td class="num">2.920.000</td><td class="num defisit">(320.000)</td><td class="num">1.961.000</td></tr>
-                            <tr><td>Desember</td><td class="num">1.961.000</td><td class="num">2.600.000</td><td class="num">4.561.000</td><td class="num">4.500.000</td><td class="num defisit">(1.900.000)</td><td class="num">61.000</td></tr>
-                            <tr class="row-total">
-                                <td>TOTAL 2025</td>
-                                <td class="num">6.400.000</td>
-                                <td class="num">46.940.000</td>
-                                <td class="num">53.340.000</td>
-                                <td class="num">52.609.000</td>
-                                <td class="num defisit">(5.669.000)</td>
-                                <td class="num">61.000</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-icon-box"><i class="fa-solid fa-trowel-bricks"></i></div>
+                <h3>Pembangunan & Riayah</h3>
+                <p>Pemeliharaan berkala infrastruktur fisik serta pengembangan jangka panjang fasilitas utama masjid agar senantiasa nyaman.</p>
+            </div>
+        </div>
 
-                <div class="two-col-grid">
-                    <div class="detail-panel">
-                        <h4><i class="fa-solid fa-hand-holding-dollar" style="color: var(--emerald-main);"></i> Pemasukan Strategis (Rp 12.210.000)</h4>
-                        <ul class="detail-list">
-                            <li>
-                                <div class="detail-list-top"><span>A. Penghimpunan Ramadhan &amp; PHBI</span><span>Rp 7.360.000</span></div>
-                                <p>Gelar Sorban Idul Fitri 1446 H (Rp 4.530.000), Idul Adha (Rp 1.750.000), &amp; 5 pekan kencleng Tarawih (Rp 1.080.000).</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>B. Zakat Mal &amp; Infaq Anonim</span><span>Rp 2.850.000</span></div>
-                                <p>Zakat Mal perorangan April 2025 (Rp 2.000.000) &amp; 4 kali transaksi infaq jamaah (Rp 850.000).</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>C. Pengembalian Sisa Dana Bor Sumur</span><span>Rp 2.000.000</span></div>
-                                <p>Setoran kembali sisa anggaran pengeboran sumur masjid pada Februari 2025.</p>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="detail-panel">
-                        <h4><i class="fa-solid fa-shield-halved" style="color: var(--emerald-main);"></i> Pengeluaran Strategis (Rp 21.289.000)</h4>
-                        <ul class="detail-list">
-                            <li>
-                                <div class="detail-list-top"><span>1. Event PHBI &amp; Pengajian Besar</span><span>Rp 7.315.000</span></div>
-                                <p>Acara Rajaban (Rp 2 jt), Idul Fitri &amp; Halal Bihalal (Rp 1,75 jt), Idul Adha (Rp 1,1 jt), Nisfu Sya'ban, Maulid &amp; pengajian.</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>2. Investasi Keamanan &amp; Sistem Audio</span><span>Rp 6.560.000</span></div>
-                                <p>Pemasangan kamera CCTV 4 titik (Rp 4.060.000) &amp; pengadaan unit Sound Amplifier baru (Rp 2.500.000).</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>3. Renovasi &amp; Pemeliharaan Fisik</span><span>Rp 4.765.000</span></div>
-                                <p>Renovasi kamar mandi masjid (Rp 3.545.000), stiker kaca (Rp 800.000), pengecatan &amp; penerangan.</p>
-                            </li>
-                            <li>
-                                <div class="detail-list-top"><span>4. Program Sosial, THR &amp; Santunan</span><span>Rp 2.649.000</span></div>
-                                <p>THR merbot (Rp 500.000), santunan sosial, besuk jamaah sakit, sumbangan ta'lim &amp; atribut ibadah.</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="audit-box">
-                    <h4><i class="fa-solid fa-clipboard-check"></i> Catatan Evaluasi &amp; Rekomendasi Audit 2025</h4>
-                    <ul>
-                        <li>Kenaikan alokasi Jum'at Berkah (Rp 250.000/pekan) mendorong belanja rutin menjadi Rp 2,61 juta/bulan sehingga kegiatan besar tahun berikutnya disarankan memakai infaq khusus kepanitiaan.</li>
-                        <li>*Selisih pindah saldo Februari ke Maret sebesar Rp 670.000 telah dikoreksi melalui entri penambahan kencleng pada laporan Juni 2025.</li>
-                    </ul>
-                </div>
-
-                <div class="pengesahan-grid">
-                    <div>Ketua DKM Al-Ikhlash<strong>Indra Aulia, A.Md.</strong></div>
-                    <div>Sekretaris DKM<strong>Ade Harya Rukmana</strong></div>
-                    <div>Bendahara DKM<strong>Firman Risbaya</strong></div>
+        <!-- SPONSOR RUNNING TEXT -->
+        <div class="sponsor-running-text" data-aos="fade-up" onclick="window.location.href='bazar.html'">
+            <div class="srt-label"><i class="fa-solid fa-gem"></i> Sponsor Kami</div>
+            <div class="srt-scroll">
+                <div class="srt-track">
+                    <div class="srt-item"><i class="fa-solid fa-kaaba"></i> UMRAH BASHIRAH</div>
+                    <div class="srt-item"><i class="fa-solid fa-utensils"></i> Katering Teh Neng</div>
+                    <div class="srt-item"><i class="fa-solid fa-ring"></i> Walimah Organizer</div>
+                    <div class="srt-item"><i class="fa-solid fa-shirt"></i> Busana Gampil Collection</div>
+                    <div class="srt-item"><i class="fa-solid fa-kaaba"></i> UMRAH BASHIRAH</div>
+                    <div class="srt-item"><i class="fa-solid fa-utensils"></i> Katering Teh Neng</div>
+                    <div class="srt-item"><i class="fa-solid fa-ring"></i> Walimah Organizer</div>
+                    <div class="srt-item"><i class="fa-solid fa-shirt"></i> Busana Gampil Collection</div>
                 </div>
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- TAB 3: LPJ KEUANGAN 2026 (SEGERA MENYUSUL)                -->
-        <!-- ========================================================= -->
-        <div id="tab-2026" class="tab-panel">
-            <div class="report-card">
-                <div class="pending-2026-box">
-                    <div class="pending-icon">
-                        <i class="fa-solid fa-hourglass-half"></i>
-                    </div>
-                    <span class="periode-pill" style="background: #FEF3C7; color: #92400E; border-color: #F59E0B;">
-                        Tahun Buku Berjalan • Masa Bakti s/d Januari 2027
-                    </span>
-                    <h3>LPJ Keuangan Tahun Buku 2026 Segera Menyusul</h3>
-                    <p>
-                        Masa bakti kepengurusan DKM Masjid Jami' Al-Ikhlash periode <strong>2024–2027</strong> masih berjalan hingga <strong>Januari 2027</strong>. Karena tahun buku 2026 belum berakhir, penyusunan laporan pertanggungjawaban tahunan 2026 serta rekonsiliasi akhir periode akan dipublikasikan secara lengkap tepat setelah penutupan buku akhir tahun.
-                    </p>
-                    <p style="font-size: 0.85rem; color: var(--emerald-dark); font-weight: 600;">
-                        Sementara itu, jamaah tetap dapat memantau arus kas harian dan rekapitulasi dana renovasi secara langsung melalui kanal di bawah ini:
-                    </p>
-                    <div class="pending-actions">
-                        <a href="index.html#laporan-realtime-embed" class="btn-download-pdf">
-                            <i class="fa-solid fa-chart-line"></i> Lihat Kas Real-Time
-                        </a>
-                        <button type="button" onclick="openLpjTab('tab-renovasi', document.querySelectorAll('.tab-btn')[3])" class="btn-download-pdf" style="background: var(--emerald-main); color: #fff; border-color: var(--emerald-main); cursor: pointer;">
-                            <i class="fa-solid fa-trowel-bricks"></i> Cek Kas &amp; Progres Renovasi 2026
-                        </button>
-                    </div>
+    </section>
+
+    <!-- LAPORAN KEUANGAN REALTIME -->
+    <section id="laporan-realtime-embed" style="background: var(--bg-light);">
+        <div class="max-width-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Transparansi Keuangan</span>
+                <h2 class="section-title">Laporan Keuangan Real-time</h2>
+                <p class="section-desc">Penyajian data sirkulasi kas masjid secara interaktif, akuntabel, dan transparan untuk seluruh jamaah.</p>
+            </div>
+            
+            <div class="keuangan-container" data-aos="zoom-in" data-aos-duration="800">
+                <div class="scroll-hint">
+                    <i class="fa-solid fa-arrow-down-up-across-line"></i> Usap layar di dalam kotak ini untuk melihat rincian ke bawah
                 </div>
+                <iframe src="laporan-keuangan-dkm.html" class="keuangan-iframe" title="Laporan Keuangan" loading="lazy"></iframe>
             </div>
         </div>
+    </section>
 
-        <!-- ========================================================= -->
-        <!-- TAB 4: PROGRES 5 TAHAPAN AWAL RENOVASI                    -->
-        <!-- ========================================================= -->
-        <div id="tab-renovasi" class="tab-panel">
-            <div class="report-card">
-                <div class="report-top-bar">
-                    <div>
-                        <h2>Progres 5 Tahapan Awal Renovasi Masjid</h2>
-                        <p>Dokumentasi Lapangan, Capaian Teknis &amp; Rekapitulasi Kas Renovasi (s/d 10 Desember 2026)</p>
+    <!-- ARTIKEL TERBARU -->
+    <section>
+        <div class="max-width-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Wawasan & Informasi</span>
+                <h2 class="section-title">Artikel Terbaru</h2>
+                <p class="section-desc">
+                    Daftar publikasi materi dakwah, maklumat penting DKM, serta mutiara informasi terbaru agar jamaah tidak ketinggalan berita.
+                </p>
+            </div>
+            
+            <div class="article-grid">
+                <!-- ARTIKEL PAUL -->
+                <div class="article-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="article-content">
+                        <span class="article-tag" style="background: rgba(4, 120, 87, 0.1); color: var(--emerald-main);">Program DKM</span>
+                        <h3>PAUL: 10 Tahun Menuntun Jamaah Lansia Dekat dengan Al-Qur'an</h3>
+                        <div class="meta-info">
+                            <span><i class="fa-solid fa-user"></i> Ust. Asep E Rohidin, S.H.I.</span>
+                        </div>
+                        <p>Usia lanjut bukanlah penghalang untuk terus belajar. Program Pendidikan Al-Qur'an Lanjut Usia (PAUL) membimbing lansia dengan metode One Day One Ayat dan suasana kekeluargaan...</p>
                     </div>
-                    <a href="Laporan Progres 5 Tahapan Awal Renovasi Masjid Jami Al-Ikhlash.pdf" target="_blank" class="btn-download-pdf">
-                        <i class="fa-solid fa-file-pdf"></i> Unduh PDF Progres Renovasi
-                    </a>
+                    <a href="artikel_paul.html" class="btn-read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right-long"></i></a>
                 </div>
 
-                <!-- KAS RENOVASI -->
-                <div class="kpi-grid">
-                    <div class="kpi-box">
-                        <div class="kpi-label">Total Pemasukan Renovasi</div>
-                        <div class="kpi-value">Rp 52.950.000</div>
-                        <div class="kpi-note">Donasi Rp 19,8 jt • Wakaf Atap Rp 18,15 jt • Subsidi Kas Rp 15 jt</div>
+                <div class="article-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="article-content">
+                        <span class="article-tag" style="background: rgba(201, 162, 39, 0.1); color: var(--dark-gold);">Sorotan</span>
+                        <h3>Menyambut 1 Muharam 1448H: Merajut Ukhuwah dengan Energi Baru Dakwah yang Relevan</h3>
+                        <div class="meta-info">
+                            <span><i class="fa-solid fa-user"></i> Ust. Indra Aulia, A.Md.</span>
+                            <span><i class="fa-solid fa-calendar-days"></i> 1 Muharam 1448 H</span>
+                        </div>
+                        <p>Memasuki tahun baru Hijriyah bukan sekadar pergantian angka kalender, melainkan momentum penting melakukan evaluasi dakwah secara segar, inklusif, dan adaptif...</p>
                     </div>
-                    <div class="kpi-box">
-                        <div class="kpi-label">Total Pengeluaran Renovasi</div>
-                        <div class="kpi-value">Rp 49.512.000</div>
-                        <div class="kpi-note">Alderon Rp 21,49 jt • Kubah Rp 15,65 jt • Bongkar Rp 10,25 jt • Ops Rp 2,12 jt</div>
-                    </div>
-                    <div class="kpi-box highlight">
-                        <div class="kpi-label">Saldo Akhir Kas Renovasi</div>
-                        <div class="kpi-value">Rp 3.438.000</div>
-                        <div class="kpi-note">Per 10 Desember 2026</div>
-                    </div>
+                    <a href="post-1.html" class="btn-read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right-long"></i></a>
                 </div>
 
-                <h3 class="sub-heading">
-                    <span>Peta Jalan 5 Tahapan Awal (Dari Total 9 Tahapan Rencana Induk)</span>
-                </h3>
+                <div class="article-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="article-content">
+                        <span class="article-tag" style="background: rgba(51, 65, 85, 0.1); color: var(--text-soft);">Artikel</span>
+                        <h3>Tiga Pilar Manajemen Langit DKM</h3>
+                        <div class="meta-info">
+                            <span><i class="fa-solid fa-user-nib"></i> Oleh: DKM Center</span>
+                        </div>
+                        <p>Penerapan pelayanan khidmah profesional berbasis sistem Komunikasi Terbuka, Koordinasi Lapangan Solid, dan Transparansi laporan dana umat menuju tata kelola masjid yang berkah.</p>
+                    </div>
+                    <a href="artikel_indra.html" class="btn-read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </div>
 
-                <div class="stage-grid">
-                    <div class="stage-card">
-                        <div>
-                            <span class="stage-badge b-done">TAHAP 1 • SELESAI 100%</span>
-                            <h3>Pembongkaran Kubah Lama</h3>
-                            <p>Dilaksanakan 04 Mei 2026 sesuai surat rekomendasi DPUTR sebagai penanganan dini keamanan struktur bangunan, disertai pembersihan puing area dak.</p>
+            <div data-aos="fade-up">
+                <a href="artikel.html" class="btn-lihat-semua">Lihat Semua Tulisan & Berita</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATE RENOVASI & WAKAF -->
+    <section id="update-renovasi" class="renovasi-section max-width-container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle">Proyek Pembangunan</span>
+            <h2 class="section-title">Program Renovasi & Wakaf</h2>
+            <p class="section-desc">Mari bersama wujudkan sarana ibadah yang lebih nyaman untuk kelancaran kegiatan syiar Islam di lingkungan kita.</p>
+        </div>
+
+        <div class="renovasi-grid">
+            <div data-aos="fade-right">
+                <h3 class="renovasi-title"><i class="fa-solid fa-person-digging" style="color: var(--emerald-main);"></i> Dokumentasi Progress</h3>
+                <p class="desc-renovasi">
+                    Bapak/Ibu Jamaah yang dirahmati Allah, Alhamdulillah tahap pembongkaran kubah lama (sesuai rekomendasi DPUTR) serta pemasangan kubah pengganti berdiameter 2 meter, tinggi 4 meter, dan kabel grounding anti petir 23 meter telah rampung 100%. Saat ini pengerjaan pemasangan rangka baja ringan dan atap Alderon telah mencapai 110 m² dari total 143 m² (76,92%, tersisa 33 m²), beriringan dengan instalasi listrik Lantai 2 serta penyelesaian pengecatan dinding bagian luar Lantai 2.
+                </p>
+                <div class="gallery-renovasi">
+                    <img src="Renovasi1.jpg" alt="Kubah Pesanan" loading="lazy" decoding="async">
+                    <img src="Renovasi2.jpg" alt="Detail Sketsa Kubah" loading="lazy" decoding="async">
+                    <img src="Renovasi3.jpg" alt="Kubah Atas" loading="lazy" decoding="async">
+                    <img src="Renovasi4.jpg" alt="Detail Kubah Dekat" loading="lazy" decoding="async">
+                </div>
+            </div>
+
+            <div id="kas-renovasi" data-aos="fade-left">
+                <div class="donasi-card">
+                    <!-- LAPISAN 1: REKAPITULASI KAS RENOVASI -->
+                    <div class="rekap-kas-box">
+                        <div class="rekap-header-badge">
+                            <i class="fa-solid fa-file-invoice-dollar"></i> Rekapitulasi Kas Renovasi (s/d 10 Des 2026)
+                        </div>
+
+                        <div class="kas-block">
+                            <div class="kas-label">Total Pemasukan</div>
+                            <div class="kas-nominal-utama">Rp 52.950.000</div>
+                            <p class="kas-rincian">
+                                Saldo Donasi Rp 19.800.000 • Wakaf Atap &amp; Infaq Rp 18.150.000 • Subsidi Silang Kas Rp 15.000.000
+                            </p>
+                        </div>
+
+                        <div class="kas-block">
+                            <div class="kas-label">Total Pengeluaran</div>
+                            <div class="kas-nominal-keluar">Rp 49.512.000</div>
+                            <p class="kas-rincian">
+                                Rangka &amp; Atap Alderon Rp 21.490.000 • Kubah &amp; Grounding Rp 15.650.000 • Bongkar &amp; Puing Rp 10.250.000 • Operasional Rp 2.122.000
+                            </p>
+                        </div>
+
+                        <div class="kas-saldo-banner">
+                            <span>Saldo Akhir Kas</span>
+                            <strong>Rp 3.438.000</strong>
                         </div>
                     </div>
 
-                    <div class="stage-card">
-                        <div>
-                            <span class="stage-badge b-done">TAHAP 2 • SELESAI 100%</span>
-                            <h3>Pemasangan Kubah Baru &amp; Anti Petir</h3>
-                            <p>Kubah pengganti berdiameter 2 m, tinggi total 4 m, rangka dudukan baja galvanis 4×4 m, serta kabel grounding anti petir sepanjang 23 m terpasang kokoh.</p>
+                    <!-- LAPISAN 2: PROGRES 5 TAHAPAN AWAL -->
+                    <div class="progres-tahapan-box">
+                        <div class="tahapan-title-bar">
+                            <h4><i class="fa-solid fa-list-check"></i> Progres 5 Tahapan Awal</h4>
+                            <span>Dari 9 Tahapan Renovasi</span>
                         </div>
-                    </div>
 
-                    <div class="stage-card featured">
-                        <div>
-                            <span class="stage-badge b-prog">TAHAP 3 • PROGRES 76,92%</span>
-                            <h3>Rangka Baja Ringan &amp; Atap Alderon</h3>
-                            <p>Terpasang <strong>110 m² dari total rencana 143 m²</strong> (menyisakan <strong>33 m²</strong> penutupan sisi dak tersisa). Material UPVC berongga meredam panas &amp; kedap air.</p>
-                        </div>
-                        <div class="prog-track">
-                            <div class="prog-fill"></div>
-                        </div>
-                    </div>
+                        <div class="tahap-list">
+                            <div class="tahap-item">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">1. Pembongkaran Kubah Lama</div>
+                                    <span class="badge-status badge-selesai">SELESAI 100%</span>
+                                </div>
+                                <p class="tahap-desc">Sesuai surat rekomendasi DPUTR untuk keamanan struktur bangunan.</p>
+                            </div>
 
-                    <div class="stage-card">
-                        <div>
-                            <span class="stage-badge b-run">TAHAP 4 • SEDANG BERJALAN</span>
-                            <h3>Instalasi Listrik Lantai 2</h3>
-                            <p>Penataan jalur kabel selasar dan ruang utama, pemasangan titik lampu plafon &amp; dinding luar, serta perlindungan pipa kabel tertanam rapi.</p>
-                        </div>
-                    </div>
+                            <div class="tahap-item">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">2. Pemasangan Kubah Pengganti &amp; Anti Petir</div>
+                                    <span class="badge-status badge-selesai">SELESAI 100%</span>
+                                </div>
+                                <p class="tahap-desc">Kubah diameter 2 m, tinggi 4 m, dudukan 4×4 m, &amp; kabel grounding anti petir 23 m.</p>
+                            </div>
 
-                    <div class="stage-card">
-                        <div>
-                            <span class="stage-badge b-done">TAHAP 5 • BAGIAN LUAR SELESAI</span>
-                            <h3>Pengecatan Dinding Lantai 2</h3>
-                            <p>Pengecatan dinding luar, kolom, dan plafon teras selesai. Pengecatan interior menunggu seluruh hamparan atap Alderon tertutup penuh.</p>
-                        </div>
-                    </div>
+                            <div class="tahap-item tahap-highlight">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">3. Rangka Baja Ringan &amp; Atap Alderon</div>
+                                    <span class="badge-status badge-progres">PROGRES 76,92%</span>
+                                </div>
+                                <p class="tahap-desc">Terpasang 110 m² dari total 143 m² (sisa 33 m²).</p>
+                                <div class="progress-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                            </div>
 
-                    <div class="stage-card" style="border-style: dashed; background: #FFFBEB; border-color: var(--primary-gold);">
-                        <div>
-                            <span class="stage-badge" style="background: #FEF3C7; color: #92400E;">TAHAP 6 S/D TAHAP 9</span>
-                            <h3>Rencana Tahapan Lanjutan</h3>
-                            <p>Akan dilanjutkan secara bertahap setelah penyelesaian sisa 33 m² atap Alderon dan instalasi Lantai 2 bersama dukungan wakaf &amp; infaq jamaah.</p>
+                            <div class="tahap-item">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">4. Instalasi Listrik Lantai 2</div>
+                                    <span class="badge-status badge-berjalan">BERJALAN</span>
+                                </div>
+                                <p class="tahap-desc">Penataan jalur kabel &amp; instalasi kelistrikan selasar maupun ruang utama Lantai 2.</p>
+                            </div>
+
+                            <div class="tahap-item">
+                                <div class="tahap-top">
+                                    <div class="tahap-name">5. Pengecatan Dinding Lantai 2</div>
+                                    <span class="badge-status badge-selesai">BAGIAN LUAR SELESAI</span>
+                                </div>
+                                <p class="tahap-desc">Pengecatan dinding luar &amp; kolom selesai; bagian dalam menunggu sisa 33 m² atap tertutup penuh.</p>
+                            </div>
                         </div>
-                        <div style="margin-top: 14px;">
-                            <a href="donasi.html" class="btn-download-pdf" style="width: 100%; justify-content: center;">
-                                <i class="fa-solid fa-hand-holding-heart"></i> Salurkan Wakaf Atap
+
+                        <div class="tahap-note">
+                            <span>Tahap 6 s/d Tahap 9 akan dilanjutkan secara bertahap.</span>
+                            <a href="lpj.html" class="btn-lpj-renov">
+                                <i class="fa-solid fa-file-lines"></i> Lihat Detail Laporan LPJ &amp; Progres Renovasi
                             </a>
                         </div>
                     </div>
-                </div>
 
-                <div class="pengesahan-grid">
-                    <div>Ketua DKM Al-Ikhlash<strong>Indra Aulia, A.Md.</strong></div>
-                    <div>Sekretaris DKM<strong>Ade Harya Rukmana</strong></div>
-                    <div>Bendahara DKM<strong>Firman Risbaya</strong></div>
+                    <!-- LAPISAN 3: QRIS & REKENING BSI -->
+                    <div class="qris-box">
+                        <img src="1000022414_2.png?v=2" alt="Banner Salurkan Donasi & QRIS Masjid Al Ikhlash" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="donasi-card-footer">
+                        Jazakumullahu Khairan Katsiran atas dukungan wakaf &amp; infaq jamaah.<br>
+                        <strong>DKM Center: 0882-2616-5425</strong>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
+    <!-- GALERI DOKUMENTASI -->
+    <section style="background: var(--bg-light);">
+        <div class="max-width-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Galeri Kegiatan</span>
+                <h2 class="section-title">Dokumentasi Masjid</h2>
+            </div>
+            <div class="gallery-grid-main">
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="Mihrob.jpg" alt="Mihrob" loading="lazy" decoding="async">
+                    <div class="gallery-caption"><span>Mihrob Masjid</span></div>
+                </div>
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="150">
+                    <img src="MT.jpeg" alt="Majelis Taklim" loading="lazy" decoding="async">
+                    <div class="gallery-caption"><span>Majelis Taklim Jamaah</span></div>
+                </div>
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="Nampak sudut.jpg" alt="Sudut" loading="lazy" decoding="async">
+                    <div class="gallery-caption"><span>Sudut Ruang Utama</span></div>
+                </div>
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="taklim ibu2.jpeg" alt="Taklim Ibu-ibu" loading="lazy" decoding="async">
+                    <div class="gallery-caption"><span>Taklim Ibu-Ibu</span></div>
+                </div>
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="150">
+                    <img src="taklim ngawayuh.jpeg" alt="Taklim Ngawayuh" loading="lazy" decoding="async">
+                    <div class="gallery-caption"><span>Kegiatan Taklim Ngawayuh</span></div>
+                </div>
+                <div class="gallery-main-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="taklim rumasa.jpeg" alt="Taklim Rumasa" loading="lazy" decoding="async">
+                    <div class="gallery-caption"><span>Taklim Rumasa</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
     <footer>
-        <p><strong>Dewan Kemakmuran Masjid (DKM) Masjid Jami' Al-Ikhlash</strong></p>
-        <p>Kp. Ciborerang RT 001 RW 019, Desa Sangkanhurip, Kec. Katapang, Kab. Bandung • DKM Center: 0882-2616-5425</p>
+        <div class="max-width-container">
+            <div class="footer-grid">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Sekretariat Masjid</h4>
+                    <img src="Fassad_masjid.png" class="footer-fasad" alt="Fasad Masjid" loading="lazy" decoding="async">
+                    <p style="font-size: 0.95rem; line-height: 1.8;">Kp. Ciborerang RT 001 RW 019, Sangkanhurip, Katapang, Kab. Bandung 40971</p>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Kontak & Media</h4>
+                    <ul class="contact-list">
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/6288226165425" target="_blank" rel="noopener">0882-2616-5425 (Harya - DKM Center)</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/62895333477373" target="_blank" rel="noopener">0895-3334-773-73 (Layanan)</a></li>
+                        <li><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/masji.djamialikhlas" target="_blank" rel="noopener">@masji.djamialikhlas</a></li>
+                        <li><i class="fa-regular fa-envelope"></i> <span>alikhlashmasjidjami@gmail.com</span></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Akses Pintas</h4>
+                    <ul class="contact-list" style="margin-bottom: 20px;">
+                        <li><i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i> <a href="lpj.html">LPJ DKM (2024–2027)</a></li>
+                        <li><i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i> <a href="tv.html">Mading Digital TV</a></li>
+                        <li><i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i> <a href="Artikel_indra_aulia.html">Artikel Religi</a></li>
+                        <li><i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i> <a href="kas_mei2026.html">Arsip Kas Laporan</a></li>
+                        <li><i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i> <a href="post-1.html">Berita Terbaru</a></li>
+                        <li><i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i> <a href="artikel.html">Indeks Tulisan</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom" id="developer-portfolio">
+                <p style="font-size: 0.9rem; max-width: 750px; margin: 0 auto; color: #94A3B8;">
+                    Website dirancang &amp; dikembangkan oleh <strong>SEKRETARIAT DKM</strong>. Bagi Anda yang berminat membuat aplikasi kustom seperti ini, kami siap membantu khidmah digital Anda.
+                </p>
+                <a href="https://adeharya.github.io/flyer-jasa-programing-" class="btn-dev" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-laptop-code"></i> LIHAT PORTOFOLIO
+                </a>
+            </div>
+        </div>
     </footer>
 
+    <div style="height: 120px; background: #022C22;"></div>
+
+    <!-- AOS Script Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        function openLpjTab(tabId, btnEl) {
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            if (btnEl) btnEl.classList.add('active');
-            window.scrollTo({ top: document.querySelector('.tab-wrapper').offsetTop - 100, behavior: 'smooth' });
+        AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 80 });
+    </script>
+
+    <!-- JAVASCRIPT FUNCTIONS -->
+    <script>
+        let jadwalSholatHariIni = {};
+        function updateWaktuDanCountdown() {
+            const sekarang = new Date();
+            let jam = sekarang.getHours().toString().padStart(2, '0');
+            let menit = sekarang.getMinutes().toString().padStart(2, '0');
+            let detik = sekarang.getSeconds().toString().padStart(2, '0'); 
+            document.getElementById('jam-digital').innerText = jam + ":" + menit + ":" + detik;
+            if (Object.keys(jadwalSholatHariIni).length > 0) { hitungMundurAdzan(sekarang); }
         }
+        function hitungMundurAdzan(waktuSekarang) {
+            const listSholat = ['Subuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya'];
+            let targetNama = ""; let targetWaktu = null;
+            listSholat.forEach(s => {
+                const elemenCard = document.getElementById('card-' + s.toLowerCase());
+                if(elemenCard) elemenCard.classList.remove('active-time');
+            });
+            for (let i = 0; i < listSholat.length; i++) {
+                const namaSholat = listSholat[i]; const stringWaktu = jadwalSholatHariIni[namaSholat];
+                if (!stringWaktu) continue;
+                const [targetJam, targetMenit] = stringWaktu.split(':').map(Number);
+                const objekTarget = new Date(); objekTarget.setHours(targetJam, targetMenit, 0, 0);
+                if (objekTarget > waktuSekarang) {
+                    targetNama = namaSholat; targetWaktu = objekTarget;
+                    const elemenCard = document.getElementById('card-' + namaSholat.toLowerCase());
+                    if(elemenCard) elemenCard.classList.add('active-time');
+                    break;
+                }
+            }
+            if (!targetWaktu) {
+                targetNama = "Subuh (Besok)"; const [targetJam, targetMenit] = jadwalSholatHariIni['Subuh'].split(':').map(Number);
+                targetWaktu = new Date(); targetWaktu.setDate(waktuSekarang.getDate() + 1); targetWaktu.setHours(targetJam, targetMenit, 0, 0);
+                const elemenCard = document.getElementById('card-subuh'); if(elemenCard) elemenCard.classList.add('active-time');
+            }
+            const selisihMiliDetik = targetWaktu - waktuSekarang; const totalDetik = Math.floor(selisihMiliDetik / 1000);
+            if (totalDetik <= 0) { document.getElementById('countdown-adzan').innerHTML = "✨ Memasuki Waktu Sholat ✨"; return; }
+            const jamSisa = Math.floor(totalDetik / 3600); const menitSisa = Math.floor((totalDetik % 3600) / 60); const detikSisa = totalDetik % 60;
+            let teksCountdown = ""; if (jamSisa > 0) teksCountdown += jamSisa + "j ";
+            teksCountdown += menitSisa + "m " + detikSisa + "d <br><span style='font-size: 1.2rem; color: var(--primary-gold); font-weight: bold;'>" + targetNama + "</span>";
+            document.getElementById('countdown-adzan').innerHTML = teksCountdown;
+        }
+        async function loadJadwalSholat() {
+            try {
+                const response = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Bandung&country=Indonesia&method=11');
+                const data = await response.json(); const timings = data.data.timings;
+                jadwalSholatHariIni = { 'Subuh': timings.Fajr, 'Dzuhur': timings.Dhuhr, 'Ashar': timings.Asr, 'Maghrib': timings.Maghrib, 'Isya': timings.Isha };
+                document.getElementById('subuh').innerText = timings.Fajr; document.getElementById('dzuhur').innerText = timings.Dhuhr; document.getElementById('ashar').innerText = timings.Asr; document.getElementById('maghrib').innerText = timings.Maghrib; document.getElementById('isya').innerText = timings.Isha;
+                document.getElementById('status-api').innerText = "✨ Data Tersinkronisasi"; document.getElementById('status-api').style.color = "var(--primary-gold)";
+            } catch (error) {
+                jadwalSholatHariIni = { 'Subuh': "04:32", 'Dzuhur': "11:47", 'Ashar': "15:08", 'Maghrib': "17:39", 'Isya': "18:53" };
+                document.getElementById('subuh').innerText = "04:32"; document.getElementById('dzuhur').innerText = "11:47"; document.getElementById('ashar').innerText = "15:08"; document.getElementById('maghrib').innerText = "17:39"; document.getElementById('isya').innerText = "18:53";
+                document.getElementById('status-api').innerText = "🔴 Mode Offline (Sistem Backup)"; document.getElementById('status-api').style.color = "var(--danger-red)";
+            }
+        }
+        function aturJadwalJumat() {
+            const dataPetugasJumat = [
+                { khatib: "Ust. Ruri" }, { khatib: "Ust. Ale Hidayat" }, { khatib: "Ust. Asep Junaidi" }, { khatib: "Ust. N Abd Hamid" }, { khatib: "Ust. Asep Rohidin" }
+            ];
+            const hariIni = new Date(); const selisihHariKeJumat = 5 - hariIni.getDay(); const tanggalJumatMingguIni = new Date(hariIni); tanggalJumatMingguIni.setDate(hariIni.getDate() + selisihHariKeJumat);
+            const tanggal = tanggalJumatMingguIni.getDate(); const mingguKe = Math.ceil(tanggal / 7);
+            document.getElementById('jumat-minggu-ke').innerText = `JADWAL IMAM & KHATIB (MINGGU KE-${mingguKe})`;
+            const indeksData = (mingguKe - 1) % dataPetugasJumat.length; const petugas = dataPetugasJumat[indeksData];
+            document.getElementById('petugas-khatib').innerText = petugas.khatib;
+        }
+        const daftarHikmah = [
+            { kat: "Ayat Al-Qur'an", teks: "“Maka sesungguhnya beserta kesulitan ada kemudahan.”", sum: "QS. Al-Insyirah: 5" },
+            { kat: "Mutiara Hadits", teks: "“Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain.”", sum: "HR. Thabrani" },
+            { kat: "Kalam Ulama", teks: "“Barangsiapa yang memperbaiki hubungannya dengan Allah, niscaya Allah akan memperbaiki hubungannya dengan sesama.”", sum: "Sufyan bin Uyainah" }
+        ];
+        function acakPenyegarRohani() {
+            const indeksAcak = Math.floor(Math.random() * daftarHikmah.length); const dataTerpilih = daftarHikmah[indeksAcak];
+            document.getElementById('rohani-kategori').innerText = dataTerpilih.kat; document.getElementById('rohani-teks').innerText = dataTerpilih.teks; document.getElementById('rohani-sumber').innerText = dataTerpilih.sum;
+        }
+        window.onload = function() { loadJadwalSholat(); updateWaktuDanCountdown(); setInterval(updateWaktuDanCountdown, 1000); acakPenyegarRohani(); aturJadwalJumat(); };
+    </script>
+
+    <!-- FLOATING MUROTTAL PLAYER -->
+    <div id="audio-floating-box" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; align-items: center; gap: 12px; background: rgba(2, 44, 34, 0.96); border: 1px solid rgba(255,255,255,0.15); padding: 8px 18px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: all 0.3s ease;">
+        <audio id="murattal-player" src="https://server11.mp3quran.net/yasser/036.mp3" preload="none" loop></audio>
+        <div id="audio-wave" style="display: none; align-items: flex-end; gap: 3px; height: 16px; width: 18px; margin-right: 5px;">
+            <div class="bar-wave" style="width: 2.5px; height: 100%; background: var(--primary-gold); animation: bounceWave 0.6s ease-in-out infinite alternate;"></div>
+            <div class="bar-wave" style="width: 2.5px; height: 60%; background: var(--primary-gold); animation: bounceWave 0.4s ease-in-out infinite alternate 0.2s;"></div>
+            <div class="bar-wave" style="width: 2.5px; height: 80%; background: var(--primary-gold); animation: bounceWave 0.5s ease-in-out infinite alternate 0.1s;"></div>
+        </div>
+        <div style="text-align: left; display: flex; flex-direction: column;">
+            <span style="font-size: 0.65rem; color: var(--primary-gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px;">Putar Murottal</span>
+            <select id="surat-selector" onchange="gantiSuratAudio()" aria-label="Pilih Surat Murottal" style="background: transparent; color: var(--white); border: none; font-size: 0.85rem; font-weight: 500; font-family: inherit; cursor: pointer; padding-right: 5px; outline: none;">
+                <option value="https://server11.mp3quran.net/yasser/036.mp3" style="background: var(--emerald-dark); color: #fff;">Surat Yasin</option>
+                <option value="https://server11.mp3quran.net/yasser/055.mp3" style="background: var(--emerald-dark); color: #fff;">Surat Ar-Rahman</option>
+                <option value="https://server11.mp3quran.net/yasser/056.mp3" style="background: var(--emerald-dark); color: #fff;">Surat Al-Waqi'ah</option>
+            </select>
+        </div>
+        <button id="btn-audio-toggle" onclick="toggleMurattal()" aria-label="Putar atau Jeda Murottal" style="background: var(--white); color: var(--emerald-dark); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s;">
+            <i id="icon-audio-control" class="fa-solid fa-play" style="margin-left: 2px;"></i>
+        </button>
+    </div>
+
+    <script>
+        const player = document.getElementById('murattal-player'); const icon = document.getElementById('icon-audio-control'); const wave = document.getElementById('audio-wave'); const selector = document.getElementById('surat-selector');
+        function toggleMurattal() {
+            if (player.paused) { player.play(); icon.className = 'fa-solid fa-pause'; icon.style.marginLeft = '0'; wave.style.display = 'flex'; } 
+            else { player.pause(); icon.className = 'fa-solid fa-play'; icon.style.marginLeft = '2px'; wave.style.display = 'none'; }
+        }
+        function gantiSuratAudio() { const urlSuratBaru = selector.value; const statusSedangPlay = !player.paused; player.src = urlSuratBaru; player.load(); if (statusSedangPlay) { player.play(); } }
+    </script>
+    <style> @keyframes bounceWave { from { height: 5px; } to { height: 16px; } } </style>
+
+    <!-- FLOATING PINBALL BUTTON: YUK BERINFAQ -->
+    <div id="pinball-infaq" title="Klik untuk Berinfaq">
+        <button id="close-pinball-infaq" type="button" aria-label="Tutup tombol infaq">&times;</button>
+        <a href="donasi.html">
+            <img src="berinfaq.gif" alt="Berinfaq Yuk - Masjid Jami' Al-Ikhlash">
+        </a>
+    </div>
+
+    <script>
+        (function() {
+            const box = document.getElementById('pinball-infaq');
+            const closeBtn = document.getElementById('close-pinball-infaq');
+            if (!box) return;
+
+            let x = 16;
+            let y = 120;
+            let vx = 0.60;
+            let vy = 0.45;
+            let isPaused = false;
+            let isClosed = false;
+
+            box.addEventListener('mouseenter', () => { isPaused = true; });
+            box.addEventListener('mouseleave', () => { isPaused = false; });
+
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                isClosed = true;
+                box.style.display = 'none';
+            });
+
+            function getBounds() {
+                const bottomMargin = window.innerWidth < 768 ? 92 : 20;
+                return {
+                    minX: 10,
+                    minY: 90,
+                    maxX: Math.max(10, window.innerWidth - box.offsetWidth - 10),
+                    maxY: Math.max(90, window.innerHeight - box.offsetHeight - bottomMargin)
+                };
+            }
+
+            function animatePinball() {
+                if (!isClosed && !isPaused && !document.hidden) {
+                    const b = getBounds();
+
+                    x += vx;
+                    y += vy;
+
+                    if (x <= b.minX) {
+                        x = b.minX;
+                        vx = Math.abs(vx);
+                    } else if (x >= b.maxX) {
+                        x = b.maxX;
+                        vx = -Math.abs(vx);
+                    }
+
+                    if (y <= b.minY) {
+                        y = b.minY;
+                        vy = Math.abs(vy);
+                    } else if (y >= b.maxY) {
+                        y = b.maxY;
+                        vy = -Math.abs(vy);
+                    }
+
+                    box.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+                }
+                requestAnimationFrame(animatePinball);
+            }
+
+            window.addEventListener('resize', () => {
+                const b = getBounds();
+                if (x > b.maxX) x = b.maxX;
+                if (y > b.maxY) y = b.maxY;
+            });
+
+            requestAnimationFrame(animatePinball);
+        })();
     </script>
 </body>
 </html>
